@@ -94,3 +94,4 @@ footer a{color:#fff}footer summary{color:#fff}
 .izk.ovoz{margin-left:auto}.izk.bor{background:var(--oltin);border-color:#a87400;color:#1b1503}
 .em{font-style:normal;font-size:24px;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 .olim{width:32px;height:32px;flex:none}
+#ish{touch-action:pan-y pinch-zoom}html{overscroll-behavior-x:none}

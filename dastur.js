@@ -33,7 +33,7 @@ function natija(){const n=Object.keys(X.bil).length,o=X.imt.filter(r=>r[1]>=18).
 function aralash(s){const n=s[3].length,j=s[8],e=X.orn[s[0]];let t=[...Array(n).keys()];if(j==-2)return t;
  for(let k=0;k<50;k++){t=[...Array(n).keys()].filter(i=>i!=j);for(let i=t.length-1;i>0;i--){const r=Math.floor(Math.random()*(i+1));[t[i],t[r]]=[t[r],t[i]]}if(j>=0)t.push(j);if(t.indexOf(s[4])!==e)break}
  X.orn[s[0]]=t.indexOf(s[4]);saqla();return t}
-let TR=[],KT=null;
+let TR=[],KT=null,KP=0;
 // tepadagi raqamlar: javob berilganini bossa javobi, berilmaganini bossa savolning o'zi ochiladi
 const raqam=(j,h)=>`<nav class="yo" aria-label="Savollar">${j.ids.map((_,i)=>`<button data-s="${i}" class="${j.hol[i]==1?'t':j.hol[i]===0?'x':''}${i==h?' h':''}"${i==h?' aria-current="true"':''} aria-label="${i+1}-savol${j.hol[i]==1?', to‘g‘ri':j.hol[i]===0?', xato':''}">${i+1}</button>`).join('')}</nav>`;
 const xatolari=j=>j.ids.map((_,i)=>i).filter(i=>j.hol[i]===0&&j.tan&&j.tan[i]!=null);
@@ -50,7 +50,7 @@ function kor(t,p){const ish_=!!X.jar[t],j=X.jar[t]||X.kor[t];if(!j||j.hol[p]==nu
  const tan=(j.tan||[])[p],tr=(j.tar||[])[p]||[...s[3].keys()],x=xatolari(j),ol=x.filter(i=>i<p).pop(),ke=x.find(i=>i>p),ok=j.hol[p]==1;
  korsat(`<div class="sar"><span>${E(nomi(t))}, ${p+1}-savol: javobingiz</span></div>${raqam(j,p)}
  <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2>${E(s[2])}</h2><div class="jav">${tr.map((a,i)=>`<button disabled class="${a==s[4]?'t':a===tan?'x':''}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><p class="izoh">${ok?'To‘g‘ri javob bergansiz.':`Xato javob bergansiz. To‘g‘risi: ${H[tr.indexOf(s[4])]}`}</p>${ovozq(s)}${izohi(s)}
- <div class="qator ikki">${ol!=null?`<button class="och" data-s="${ol}">Oldingi xato</button>`:''}${ke!=null?`<button class="och" data-s="${ke}">Keyingi xato</button>`:''}</div><button class="keyin" data-a="kq">${ish_?'Testni davom ettirish':'Natijaga qaytish'}</button></div></div>`);KT=t}
+ <div class="qator ikki">${ol!=null?`<button class="och" data-s="${ol}">Oldingi xato</button>`:''}${ke!=null?`<button class="och" data-s="${ke}">Keyingi xato</button>`:''}</div><button class="keyin" data-a="kq">${ish_?'Testni davom ettirish':'Natijaga qaytish'}</button></div></div>`);KT=t;KP=p}
 // navbatdagi javobsiz savol: avval oldinga, keyin boshidan tashlab ketilganlari; qolmasa -1
 const navbat=j=>{const N=j.ids.length;for(let k=1;k<=N;k++){const p=(j.n+k)%N;if(j.hol[p]==null)return p}return -1};
 function savol(t){const j=X.jar[t];if(!j)return bosh();
@@ -95,6 +95,11 @@ ish.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  else if(d.a=='k')savol(tur);else if(d.a=='iz'){const z=b.parentNode.nextElementSibling;z.hidden=!z.hidden;b.querySelector('span').textContent=z.hidden?'Izohni ko‘rish':'Izohni yopish';b.setAttribute('aria-expanded',!z.hidden)}else if(d.a=='t')tashla();else if(d.a=='yi')imtihon(1);else if(d.a=='xb')boshla('x',X.xato.filter(q=>S[q]));
  else if(d.a=='o')$('ochir').innerHTML='<p class="ogoh">Hamma natija va xatolar o‘chadi, qaytarib bo‘lmaydi.</p><button class="xavf" data-a="oh">Ha, o‘chirish</button><button class="och" data-a="yo">Yo‘q, qolsin</button>';
  else if(d.a=='oh'){X=BOSH();saqla();natija()}else if(d.a=='yo')natija()});
+// telefonda surish: o'ngga keyingi savol, chapga oldingi savol
+function surish(k){const t=tur||KT,j=X.jar[t]||X.kor[t];if(!t||!j)return;const p=(tur?j.n:KP)+k;if(p>=0&&p<j.ids.length)otib(p);else if(k>0&&tur&&j.jav!=null)savol(t)}
+let SB=null;ish.addEventListener('touchstart',e=>{const q=e.touches[0];SB=e.touches.length==1&&q.clientX>20&&q.clientX<innerWidth-20?[q.clientX,q.clientY,Date.now()]:null},{passive:true});
+ish.addEventListener('touchend',e=>{if(!SB)return;const q=e.changedTouches[0],x=q.clientX-SB[0],y=q.clientY-SB[1],v=Date.now()-SB[2];SB=null;if(Math.abs(x)>60&&Math.abs(y)<Math.abs(x)*.6&&v<900)surish(x>0?1:-1)},{passive:true});
+ish.addEventListener('touchcancel',()=>{SB=null});
 addEventListener('keydown',e=>{if(!tur||e.ctrlKey||e.altKey||e.metaKey)return;const i='1234'.indexOf(e.key);if(i>=0){const b=ish.querySelectorAll('.jav button')[i];if(b&&!b.disabled)javob(+b.dataset.j)}});
 addEventListener('hashchange',()=>{if(BN.length)yol()});
 fetch('savollar.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{for(const d of D){S[d[0]]=d;(BIL[d[1]]??=[]).push(d[0])}BN=Object.keys(BIL).map(Number).sort((a,b)=>a-b);yol()}).catch(()=>{korsat('<h1>Savollar yuklanmadi</h1><p>Internetni tekshirib, sahifani qayta oching.</p><div class="qator"><a class="tug" href="">Qayta yuklash</a></div>')});
