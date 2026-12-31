@@ -11,7 +11,8 @@ const XOT='<svg viewBox="0 0 100 100"><path d="M50 6L96 90H4z" fill="#c9252b" st
 const XQ='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c9252b"/><path d="M33 33l34 34M67 33L33 67" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg>';
 const nomi=t=>t=='i'?'Imtihon':t=='x'?'Xatolar ustida ishlash':t.slice(1)+'-bilet';
 const xatosoni=()=>X.xato.filter(q=>S[q]).length;
-const korsat=h=>{clearInterval(soat);tur=KT=null;$('bosh').hidden=true;$('menyuga').hidden=false;ish.hidden=false;ish.innerHTML=h;scrollTo(0,0)};
+const KARN='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const korsat=h=>{jim();clearInterval(soat);tur=KT=null;$('bosh').hidden=true;$('menyuga').hidden=false;ish.hidden=false;ish.innerHTML=h;scrollTo(0,0)};
 function bosh(){clearInterval(soat);tur=null;ish.hidden=true;ish.innerHTML='';$('bosh').hidden=false;$('menyuga').hidden=true;
  const n=Object.keys(X.bil).length,x=xatosoni();$('s-bilet').textContent=n?`${BN.length} tadan ${n} tasi yechilgan`:'139 ta biletni birma-bir yechish';$('s-xat').textContent=x?`${x} ta savolni qayta yechish`:'Hozircha xato yo‘q';$('s-nat').textContent=X.jami?`${X.jami} ta javob, ${Math.floor(X.togri*100/X.jami)}% to‘g‘ri`:'Qancha yechganingiz';scrollTo(0,0)}
 function biletlar(){const n=Object.keys(X.bil).length;
@@ -37,7 +38,10 @@ const raqam=(j,h)=>`<nav class="yo" aria-label="Savollar">${j.ids.map((_,i)=>`<b
 const xatolari=j=>j.ids.map((_,i)=>i).filter(i=>j.hol[i]===0&&j.tan&&j.tan[i]!=null);
 const xatokor=t=>{const j=X.kor[t],n=j?xatolari(j).length:0;return n?`<button class="xavf" data-r="${t}">Xato javoblarimni ko‘rish (${n})</button>`:''};
 // izoh: qaysi band va nega shunday
-const izohi=s=>s[9]?`<div class="tush"><b>${E(s[9][0])}</b><p>${E(s[9][1])}</p></div>`:'';
+const izohi=s=>s[9]?`<div class="tush${s[10]?' ovozli':''}"><div><b>${E(s[9][0])}</b><p>${E(s[9][1])}</p></div>${s[10]?`<button class="ovoz" data-o="${s[0]}" aria-label="Ovozli tushuntirish">${KARN}<span>Eshitish</span></button>`:''}</div>`:'';
+// ovozli tushuntirish: alohida tugma, qayta bossa to'xtaydi
+let AU=null;const jim=()=>{if(AU){AU.pause();AU=null}ish.querySelectorAll('.ovoz').forEach(b=>{b.classList.remove('bor');b.querySelector('span').textContent='Eshitish'})};
+function eshit(b){const o=b.classList.contains('bor');jim();if(o)return;const a=AU=new Audio(`ovoz/${b.dataset.o}.mp3`);b.classList.add('bor');b.querySelector('span').textContent='To‘xtatish';a.onended=a.onerror=()=>{if(AU==a)jim()};a.play().catch(()=>{if(AU==a)jim()})}
 // berilgan javobga qaytib qarash: test davomida ham, tugagandan keyin ham
 function kor(t,p){const ish_=!!X.jar[t],j=X.jar[t]||X.kor[t];if(!j||j.hol[p]==null)return;const s=S[j.ids[p]];if(!s)return;
  const tan=(j.tan||[])[p],tr=(j.tar||[])[p]||[...s[3].keys()],x=xatolari(j),ol=x.filter(i=>i<p).pop(),ke=x.find(i=>i>p),ok=j.hol[p]==1;
@@ -84,7 +88,7 @@ function yakun(t,sabab=''){const j=X.kor[t];if(!j)return bosh();const J=j.ids.le
 function yol(){const h=location.hash.slice(1),m=h.match(/^bilet-(\d+)$/);if(m)bilet(+m[1]);else({biletlar,imtihon:()=>imtihon(),xatolar,natijalar:natija}[h]||bosh)()}
 const ot=h=>{if(location.hash=='#'+h)yol();else location.hash=h};
 ish.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.b)ot('bilet-'+d.b);else if(d.q)bilet(+d.q,1);else if(d.j)javob(+d.j);else if(d.s)otib(+d.s);else if(d.r){const x=xatolari(X.kor[d.r]);kor(d.r,x[0])}else if(d.a=='kq'){if(X.jar[KT])savol(KT);else yakun(KT)}
+ if(d.o)eshit(b);else if(d.b)ot('bilet-'+d.b);else if(d.q)bilet(+d.q,1);else if(d.j)javob(+d.j);else if(d.s)otib(+d.s);else if(d.r){const x=xatolari(X.kor[d.r]);kor(d.r,x[0])}else if(d.a=='kq'){if(X.jar[KT])savol(KT);else yakun(KT)}
  else if(d.a=='k')savol(tur);else if(d.a=='t')tashla();else if(d.a=='yi')imtihon(1);else if(d.a=='xb')boshla('x',X.xato.filter(q=>S[q]));
  else if(d.a=='o')$('ochir').innerHTML='<p class="ogoh">Hamma natija va xatolar o‘chadi, qaytarib bo‘lmaydi.</p><button class="xavf" data-a="oh">Ha, o‘chirish</button><button class="och" data-a="yo">Yo‘q, qolsin</button>';
  else if(d.a=='oh'){X=BOSH();saqla();natija()}else if(d.a=='yo')natija()});
