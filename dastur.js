@@ -8,6 +8,7 @@ const saqla=()=>{try{localStorage.setItem(KAL,JSON.stringify(X))}catch{}};
 let S={},BIL={},BN=[],soat=0,tur=null;
 const GAL='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#168a45" stroke="#fff" stroke-width="5"/><path d="M27 52l16 17 31-36" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const XOT='<svg viewBox="0 0 100 100"><path d="M50 6L96 90H4z" fill="#c9252b" stroke="#fff" stroke-width="5" stroke-linejoin="round" style="stroke-dasharray:none"/><path d="M50 34v28" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="50" cy="77" r="6" fill="#fff"/></svg>';
+const XQ='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c9252b"/><path d="M33 33l34 34M67 33L33 67" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg>';
 const nomi=t=>t=='i'?'Imtihon':t=='x'?'Xatolar ustida ishlash':t.slice(1)+'-bilet';
 const xatosoni=()=>X.xato.filter(q=>S[q]).length;
 const korsat=h=>{clearInterval(soat);tur=null;$('bosh').hidden=true;$('menyuga').hidden=false;ish.hidden=false;ish.innerHTML=h;scrollTo(0,0)};
@@ -37,7 +38,7 @@ function savol(t){const j=X.jar[t];if(!j)return bosh();
  TR=aralash(s);
  korsat(`<div class="sar"><span>${E(nomi(t))}, ${j.n+1}-savol (${j.ids.length} tadan)</span><span id="soat"></span></div><div class="yo" aria-hidden="true">${j.ids.length>40?'':j.ids.map((_,i)=>`<i class="${i==j.n?'h':j.hol[i]==1?'t':j.hol[i]===0?'x':''}"></i>`).join('')}</div>
  <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran" id="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2 id="matn" tabindex="-1">${E(s[2])}</h2><div class="jav">${TR.map((a,i)=>`<button data-j="${a}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><div id="past" aria-live="polite"></div></div></div>`);
- tur=t;oldindan(s);if(t=='i'){const f=()=>{const q=Math.max(0,VAQT-(Date.now()-j.bosh)),e=$('soat');if(e)e.textContent=`Qolgan vaqt: ${Math.floor(q/6e4)}:${String(Math.floor(q/1e3)%60).padStart(2,'0')}`;if(!q)tugat('i','25 daqiqa tugadi.')};f();if(tur)soat=setInterval(f,500)}}
+ tur=t;if(s[5]!=null)oldindan(s);if(t=='i'){const f=()=>{const q=Math.max(0,VAQT-(Date.now()-j.bosh)),e=$('soat');if(e)e.textContent=`Qolgan vaqt: ${Math.floor(q/6e4)}:${String(Math.floor(q/1e3)%60).padStart(2,'0')}`;if(!q)tugat('i','25 daqiqa tugadi.')};f();if(tur)soat=setInterval(f,500)}}
 // ikkala harakat ham savol paytida yuklab qo'yiladi
 let VX=null,VT=null;
 function oldindan(s){const v=(p,n)=>{const e=document.createElement('video');e.muted=true;e.playsInline=true;e.setAttribute('playsinline','');e.preload='auto';e.src=`klip/${p}${String(n).padStart(4,'0')}.mp4`;return e};VX=v('x',s[6]);VT=v('t',s[7])}
@@ -46,11 +47,13 @@ function javob(i){const t=tur,j=X.jar[t];if(!t||!j||j.jav!=null)return;const s=S
  ish.querySelectorAll('.jav button').forEach((b,p)=>{const k=TR[p];b.disabled=true;if(k==s[4])b.className='t';else if(k==i)b.className='x'});
  const y=ish.querySelectorAll('.yo i')[j.n];if(y)y.className=ok?'t':'x';
  $('past').innerHTML=`<p class="izoh">${ok?'To‘g‘ri javob!':`Xato. To‘g‘ri javob: ${H[TR.indexOf(s[4])]}`}</p><button class="keyin" data-a="k">${j.n+1<j.ids.length?'Keyingi savol':'Natijani ko‘rish'}</button>`;
- const ek=$('ekran');ek.hidden=false;const v=ok?VT:VX;let bor=0;
+ ish.querySelector('.keyin').focus({preventScroll:true});
+ // harakat faqat rasmli savolda
+ if(s[5]==null){ish.querySelector('.izoh').insertAdjacentHTML('afterbegin',ok?GAL:XQ);return}
+ const ek=$('ekran');const v=ok?VT:VX;let bor=0;
  const oxir=()=>{if(bor||!ek.isConnected)return;bor=1;ek.insertAdjacentHTML('beforeend',`<div class="belgi${ok?'':' yom'}">${ok?GAL:XOT}<b>${ok?'To‘g‘ri!':'Avariya!'}</b></div>`)};
  v.onended=oxir;v.onerror=oxir;v.onplaying=()=>{if(!v.isConnected)return;v.style.opacity=1};v.style.opacity=ek.querySelector('img')?0:1;ek.append(v);v.play().catch(oxir);setTimeout(()=>{if(v.currentTime==0)oxir()},5000);
- const r=ek.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-86,behavior:'smooth'});
- ish.querySelector('.keyin').focus({preventScroll:true})}
+ const r=ek.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-86,behavior:'smooth'})}
 function tugat(t,sabab=''){const j=X.jar[t];if(!j)return bosh();delete X.jar[t];const J=j.ids.length,v=Math.min(VAQT,Date.now()-j.bosh);
  if(t[0]=='b')X.bil[t.slice(1)]=[j.ball,J];if(t=='i')X.imt.push([Date.now(),j.ball]);saqla();const o=j.ball>=18;
  korsat(`${sabab?`<p class="ogoh">${sabab}</p>`:''}<h1>${t=='i'?(o?'Imtihondan o‘tdingiz!':'Imtihondan o‘tmadingiz'):E(nomi(t))+' tugadi'}</h1><p class="son">${j.ball}/${J}</p><p>${t=='i'?`Vaqt: ${Math.floor(v/6e4)} daqiqa ${Math.floor(v/1e3)%60} soniya. ${o?'':'O‘tish uchun kamida 18 ta to‘g‘ri javob kerak.'}`:j.ball==J?'A’lo, xatosiz!':'Xato qilgan savollaringiz «Xatolarim» bo‘limida turibdi.'}</p><div class="qator">${t[0]=='b'?keyingibilet(t.slice(1))+`<button class="och" data-q="${t.slice(1)}">Qaytadan yechish</button>`:t=='i'?'<button data-a="yi">Yangi imtihon</button>':''}${xatosoni()?`<a class="tug xavf" href="#xatolar">Xatolarim (${xatosoni()})</a>`:''}<a class="tug och" href="#biletlar">Hamma biletlar</a></div>`)}
