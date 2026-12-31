@@ -50,13 +50,14 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var
 .belgi path{stroke-dasharray:90;animation:chizil .5s .15s both}
 @keyframes chiq{from{transform:scale(.2);opacity:0}}
 @keyframes chizil{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}
-.jav{display:grid;gap:10px}
-.jav button{justify-content:flex-start;text-align:left;background:#fff;color:var(--ink);font-weight:600;border-color:#9fb0d0;padding:10px 14px}
-.jav button:hover:not(:disabled){background:#e9eefa;border-color:var(--kok)}
-.jav i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--kok);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
+.jav{display:grid;gap:12px}
+.jav button{justify-content:flex-start;text-align:left;background:#f4f7fd;color:var(--ink);font-weight:600;border:2px solid #8ea3cc;border-radius:14px;padding:12px 14px;min-height:62px;box-shadow:0 3px 0 #c3cfe6;transition:background-color .15s,border-color .15s}
+.jav button:hover:not(:disabled){background:#e3ebfb;border-color:var(--kok)}
+.jav button:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.jav i{flex:none;width:38px;height:38px;border-radius:10px;background:var(--kok);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800}
 .jav button:disabled{cursor:default;opacity:1}
-.jav .t{background:#e2f5e8;border-color:var(--yosh)}.jav .t i{background:var(--yosh)}
-.jav .x{background:#fde8e8;border-color:var(--qiz)}.jav .x i{background:var(--qiz)}
+.jav button.t{background:#14803f;border-color:#0d5f2d;color:#fff;box-shadow:0 3px 0 #0d5f2d}.jav .t i{background:#fff;color:#14803f}
+.jav button.x{background:var(--qiz);border-color:#931a1f;color:#fff;box-shadow:0 3px 0 #931a1f}.jav .x i{background:#fff;color:var(--qiz)}
 .izoh{font-weight:700;margin:14px 0 0}
 .keyin{width:100%;margin-top:14px;min-height:60px;font-size:19px}
 /* natija */
