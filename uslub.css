@@ -37,8 +37,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var
 .bil .zor{background:var(--yosh);border-color:var(--yosh);color:#fff}.bil .yar{background:#fff3d9;border-color:var(--oltin);color:#5b3e05}.bil .dav{border-style:dashed}
 /* savol */
 .sar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;margin-bottom:10px;flex-wrap:wrap}
-.yo{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-bottom:14px}
-.yo i{height:8px;border-radius:4px;background:var(--chiz)}.yo .t{background:var(--yosh)}.yo .x{background:var(--qiz)}.yo .h{background:var(--oltin)}
+.yo{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-bottom:16px;max-height:188px;overflow-y:auto;padding:2px}
+@media(min-width:900px){.yo{grid-template-columns:repeat(20,minmax(0,1fr))}}
+.yo button{min-width:0;min-height:42px;padding:0;border-radius:10px;border:2px solid #8ea3cc;background:#fff;color:var(--kok);font-size:16px;font-weight:700;box-shadow:none}
+.yo button:hover:not(:disabled){background:#e3ebfb}
+.yo button:disabled{opacity:1;cursor:default}
+.yo button.h{background:var(--oltin);border-color:#a87400;color:#1b2440}
+.yo button.t{background:#14803f;border-color:#0d5f2d;color:#fff}.yo button.x{background:var(--qiz);border-color:#931a1f;color:#fff}
 .sav{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
 .sav.rsiz{grid-template-columns:minmax(0,760px);justify-content:center}
 .ekran{position:relative;border-radius:16px;overflow:hidden;background:#dfe4e9;aspect-ratio:1200/816}
@@ -59,6 +64,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var
 .jav button.t{background:#14803f;border-color:#0d5f2d;color:#fff;box-shadow:0 3px 0 #0d5f2d}.jav .t i{background:#fff;color:#14803f}
 .jav button.x{background:var(--qiz);border-color:#931a1f;color:#fff;box-shadow:0 3px 0 #931a1f}.jav .x i{background:#fff;color:var(--qiz)}
 .izoh{font-weight:700;margin:14px 0 0}
+.tashla{width:100%;margin-top:16px;min-height:54px;background:#fff;color:var(--kok);border:2px dashed #8ea3cc;border-radius:14px;box-shadow:none;font-weight:700}
+.tashla:hover{background:#eef3fd}
 .keyin{width:100%;margin-top:14px;min-height:60px;font-size:19px}
 /* natija */
 .son{font-size:clamp(64px,14vw,120px);font-weight:800;line-height:1;color:var(--kok);margin:0 0 6px}
