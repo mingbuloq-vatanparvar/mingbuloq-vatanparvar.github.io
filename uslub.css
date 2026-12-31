@@ -85,3 +85,6 @@ footer a{color:#fff}footer summary{color:#fff}
 @media(prefers-reduced-motion:reduce){.belgi svg,.belgi path{animation:none}}
 
 .izoh svg{width:44px;height:44px;vertical-align:middle;margin-right:12px}
+.tush{margin-top:12px;padding:14px 16px;border-radius:14px;background:#eef3fd;border:2px solid #b9c9ea;font-size:17px;line-height:1.45;cursor:pointer}
+.tush b{color:var(--kok);font-weight:800}.tush p{margin:4px 0 0}
+.tush.tur{border-color:var(--oltin);background:#fff8e8;cursor:auto}

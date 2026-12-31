@@ -36,11 +36,13 @@ let TR=[],KT=null;
 const raqam=(j,h)=>`<nav class="yo" aria-label="Savollar">${j.ids.map((_,i)=>`<button data-s="${i}" class="${j.hol[i]==1?'t':j.hol[i]===0?'x':''}${i==h?' h':''}"${i==h?' aria-current="true"':''} aria-label="${i+1}-savol${j.hol[i]==1?', to‘g‘ri':j.hol[i]===0?', xato':''}">${i+1}</button>`).join('')}</nav>`;
 const xatolari=j=>j.ids.map((_,i)=>i).filter(i=>j.hol[i]===0&&j.tan&&j.tan[i]!=null);
 const xatokor=t=>{const j=X.kor[t],n=j?xatolari(j).length:0;return n?`<button class="xavf" data-r="${t}">Xato javoblarimni ko‘rish (${n})</button>`:''};
+// izoh: qaysi band va nega shunday
+const izohi=s=>s[9]?`<div class="tush"><b>${E(s[9][0])}</b><p>${E(s[9][1])}</p></div>`:'';
 // berilgan javobga qaytib qarash: test davomida ham, tugagandan keyin ham
 function kor(t,p){const ish_=!!X.jar[t],j=X.jar[t]||X.kor[t];if(!j||j.hol[p]==null)return;const s=S[j.ids[p]];if(!s)return;
  const tan=(j.tan||[])[p],tr=(j.tar||[])[p]||[...s[3].keys()],x=xatolari(j),ol=x.filter(i=>i<p).pop(),ke=x.find(i=>i>p),ok=j.hol[p]==1;
  korsat(`<div class="sar"><span>${E(nomi(t))}, ${p+1}-savol: javobingiz</span></div>${raqam(j,p)}
- <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2>${E(s[2])}</h2><div class="jav">${tr.map((a,i)=>`<button disabled class="${a==s[4]?'t':a===tan?'x':''}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><p class="izoh">${ok?'To‘g‘ri javob bergansiz.':`Xato javob bergansiz. To‘g‘risi: ${H[tr.indexOf(s[4])]}`}</p>
+ <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2>${E(s[2])}</h2><div class="jav">${tr.map((a,i)=>`<button disabled class="${a==s[4]?'t':a===tan?'x':''}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><p class="izoh">${ok?'To‘g‘ri javob bergansiz.':`Xato javob bergansiz. To‘g‘risi: ${H[tr.indexOf(s[4])]}`}</p>${izohi(s)}
  <div class="qator ikki">${ol!=null?`<button class="och" data-s="${ol}">Oldingi xato</button>`:''}${ke!=null?`<button class="och" data-s="${ke}">Keyingi xato</button>`:''}</div><button class="keyin" data-a="kq">${ish_?'Testni davom ettirish':'Natijaga qaytish'}</button></div></div>`);KT=t}
 // navbatdagi javobsiz savol: avval oldinga, keyin boshidan tashlab ketilganlari; qolmasa -1
 const navbat=j=>{const N=j.ids.length;for(let k=1;k<=N;k++){const p=(j.n+k)%N;if(j.hol[p]==null)return p}return -1};
@@ -54,21 +56,25 @@ function savol(t){const j=X.jar[t];if(!j)return bosh();
 // ikkala harakat ham savol paytida yuklab qo'yiladi
 let VX=null,VT=null;
 // javobdan keyin keyingi savolga o'zi o'tadi; odam boshqa sahifaga o'tgan bo'lsa tegmaydi
-const otish=(t,ms)=>{const e=ish.querySelector('.keyin');setTimeout(()=>{if(e&&e.isConnected&&tur==t)savol(t)},ms)};
+// izohni o'qishga vaqt beradi; izohga tegsa to'xtab turadi
+const otish=(t,s,ok,b)=>{const e=ish.querySelector('.keyin'),z=ish.querySelector('.tush');if(!e)return;const r=e.getBoundingClientRect(),kor_=r.bottom<=innerHeight;
+ if(!kor_)scrollTo({top:scrollY+r.bottom-innerHeight+16,behavior:'smooth'});
+ const o=(s[9]?s[9][1].length:0)*(ok?30:45)+(ok?1500:2500);let u=setTimeout(()=>{if(e.isConnected&&tur==t)savol(t)},Math.max(1200,o-(kor_?Date.now()-b:0)));
+ if(z)z.onclick=()=>{clearTimeout(u);z.classList.add('tur')}};
 function oldindan(s){const v=(p,n)=>{const e=document.createElement('video');e.muted=true;e.playsInline=true;e.setAttribute('playsinline','');e.preload='auto';e.src=`klip/${p}${String(n).padStart(4,'0')}.mp4`;return e};VX=s[6]==null?null:v('x',s[6]);VT=s[7]==null?null:v('t',s[7])}
 // tepadagi raqam bosilsa o'sha savolga o'tadi; tashlab ketilgan savol oxirida qaytib chiqadi
 function otib(p){const t=tur||KT,j=X.jar[t]||X.kor[t];if(!t||!j||!(p>=0)||p>=j.ids.length)return;if(j.hol[p]!=null)return kor(t,p);if(!X.jar[t]||tur&&p==j.n)return;j.jav=null;j.n=p;saqla();savol(t)}
 function tashla(){const j=X.jar[tur];if(j&&j.jav==null)otib(navbat(j))}
-function javob(i){const t=tur,j=X.jar[t];if(!t||!j||j.jav!=null)return;const s=S[j.ids[j.n]],ok=i==s[4];
+function javob(i){const t=tur,j=X.jar[t];if(!t||!j||j.jav!=null)return;const s=S[j.ids[j.n]],ok=i==s[4],b0=Date.now();
  j.jav=i;j.hol[j.n]=ok?1:0;(j.tan??=[])[j.n]=i;(j.tar??=[])[j.n]=TR;j.ox=j.n;if(ok)j.ball++;X.jami++;if(ok)X.togri++;X.xato=X.xato.filter(q=>q!=s[0]);if(!ok)X.xato.push(s[0]);saqla();
  ish.querySelectorAll('.jav button').forEach((b,p)=>{const k=TR[p];b.disabled=true;if(k==s[4])b.className='t';else if(k==i)b.className='x'});
  const y=ish.querySelectorAll('.yo button')[j.n];if(y)y.className=ok?'t':'x';
- $('past').innerHTML=`<p class="izoh">${ok?'To‘g‘ri javob!':`Xato. To‘g‘ri javob: ${H[TR.indexOf(s[4])]}`}</p><button class="keyin" data-a="k">${navbat(j)>=0?'Keyingi savol':'Natijani ko‘rish'}</button>`;
+ $('past').innerHTML=`<p class="izoh">${ok?'To‘g‘ri javob!':`Xato. To‘g‘ri javob: ${H[TR.indexOf(s[4])]}`}</p>${izohi(s)}<button class="keyin" data-a="k">${navbat(j)>=0?'Keyingi savol':'Natijani ko‘rish'}</button>`;
  ish.querySelector('.keyin').focus({preventScroll:true});
  // harakat faqat rasmli savolda
- if(s[5]==null){ish.querySelector('.izoh').insertAdjacentHTML('afterbegin',ok?GAL:XQ);otish(t,ok?900:1800);return}
+ if(s[5]==null){ish.querySelector('.izoh').insertAdjacentHTML('afterbegin',ok?GAL:XQ);otish(t,s,ok,b0);return}
  const ek=$('ekran');const v=ok?VT:VX;let bor=0;
- const oxir=()=>{if(bor||!ek.isConnected)return;bor=1;ek.insertAdjacentHTML('beforeend',`<div class="belgi${ok?'':' yom'}">${ok?GAL:v?XOT:XQ}<b>${ok?'To‘g‘ri!':v?'Avariya!':'Xato!'}</b></div>`);otish(t,ok?900:1800)};
+ const oxir=()=>{if(bor||!ek.isConnected)return;bor=1;ek.insertAdjacentHTML('beforeend',`<div class="belgi${ok?'':' yom'}">${ok?GAL:v?XOT:XQ}<b>${ok?'To‘g‘ri!':v?'Avariya!':'Xato!'}</b></div>`);otish(t,s,ok,b0)};
  if(v){v.onended=oxir;v.onerror=oxir;v.onplaying=()=>{if(!v.isConnected)return;v.style.opacity=1};v.style.opacity=ek.querySelector('img')?0:1;ek.append(v);v.play().catch(oxir);setTimeout(()=>{if(v.currentTime==0)oxir()},5000);setTimeout(oxir,20000)}else oxir();
  const r=ek.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-86,behavior:'smooth'})}
 function tugat(t,sabab=''){const j=X.jar[t];if(!j)return bosh();delete X.jar[t];const J=j.ids.length;j.v=Math.min(VAQT,Date.now()-j.bosh);X.kor[t]=j;
