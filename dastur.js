@@ -41,7 +41,7 @@ function savol(t){const j=X.jar[t];if(!j)return bosh();
  tur=t;if(s[5]!=null)oldindan(s);if(t=='i'){const f=()=>{const q=Math.max(0,VAQT-(Date.now()-j.bosh)),e=$('soat');if(e)e.textContent=`Qolgan vaqt: ${Math.floor(q/6e4)}:${String(Math.floor(q/1e3)%60).padStart(2,'0')}`;if(!q)tugat('i','25 daqiqa tugadi.')};f();if(tur)soat=setInterval(f,500)}}
 // ikkala harakat ham savol paytida yuklab qo'yiladi
 let VX=null,VT=null;
-function oldindan(s){const v=(p,n)=>{const e=document.createElement('video');e.muted=true;e.playsInline=true;e.setAttribute('playsinline','');e.preload='auto';e.src=`klip/${p}${String(n).padStart(4,'0')}.mp4`;return e};VX=v('x',s[6]);VT=v('t',s[7])}
+function oldindan(s){const v=(p,n)=>{const e=document.createElement('video');e.muted=true;e.playsInline=true;e.setAttribute('playsinline','');e.preload='auto';e.src=`klip/${p}${String(n).padStart(4,'0')}.mp4`;return e};VX=s[6]==null?null:v('x',s[6]);VT=s[7]==null?null:v('t',s[7])}
 function javob(i){const t=tur,j=X.jar[t];if(!t||!j||j.jav!=null)return;const s=S[j.ids[j.n]],ok=i==s[4];
  j.jav=i;j.hol[j.n]=ok?1:0;if(ok)j.ball++;X.jami++;if(ok)X.togri++;X.xato=X.xato.filter(q=>q!=s[0]);if(!ok)X.xato.push(s[0]);saqla();
  ish.querySelectorAll('.jav button').forEach((b,p)=>{const k=TR[p];b.disabled=true;if(k==s[4])b.className='t';else if(k==i)b.className='x'});
@@ -51,8 +51,8 @@ function javob(i){const t=tur,j=X.jar[t];if(!t||!j||j.jav!=null)return;const s=S
  // harakat faqat rasmli savolda
  if(s[5]==null){ish.querySelector('.izoh').insertAdjacentHTML('afterbegin',ok?GAL:XQ);return}
  const ek=$('ekran');const v=ok?VT:VX;let bor=0;
- const oxir=()=>{if(bor||!ek.isConnected)return;bor=1;ek.insertAdjacentHTML('beforeend',`<div class="belgi${ok?'':' yom'}">${ok?GAL:XOT}<b>${ok?'To‘g‘ri!':'Avariya!'}</b></div>`)};
- v.onended=oxir;v.onerror=oxir;v.onplaying=()=>{if(!v.isConnected)return;v.style.opacity=1};v.style.opacity=ek.querySelector('img')?0:1;ek.append(v);v.play().catch(oxir);setTimeout(()=>{if(v.currentTime==0)oxir()},5000);
+ const oxir=()=>{if(bor||!ek.isConnected)return;bor=1;ek.insertAdjacentHTML('beforeend',`<div class="belgi${ok?'':' yom'}">${ok?GAL:v?XOT:XQ}<b>${ok?'To‘g‘ri!':v?'Avariya!':'Xato!'}</b></div>`)};
+ if(v){v.onended=oxir;v.onerror=oxir;v.onplaying=()=>{if(!v.isConnected)return;v.style.opacity=1};v.style.opacity=ek.querySelector('img')?0:1;ek.append(v);v.play().catch(oxir);setTimeout(()=>{if(v.currentTime==0)oxir()},5000)}else oxir();
  const r=ek.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-86,behavior:'smooth'})}
 function tugat(t,sabab=''){const j=X.jar[t];if(!j)return bosh();delete X.jar[t];const J=j.ids.length,v=Math.min(VAQT,Date.now()-j.bosh);
  if(t[0]=='b')X.bil[t.slice(1)]=[j.ball,J];if(t=='i')X.imt.push([Date.now(),j.ball]);saqla();const o=j.ball>=18;
