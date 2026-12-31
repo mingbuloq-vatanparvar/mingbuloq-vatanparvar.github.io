@@ -91,3 +91,7 @@ footer a{color:#fff}footer summary{color:#fff}
 .tush.ovozli{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .ovoz{flex-direction:column;gap:2px;width:96px;min-height:78px;padding:8px 4px;font-size:14px;border-radius:14px}
 .ovoz svg{width:32px;height:32px}.ovoz.bor{background:var(--oltin);border-color:var(--oltin);color:#1b1503}
+#oldin{margin:-4px 0 14px;text-align:right}#oldin .tush{text-align:left;margin-top:8px;cursor:auto}
+.izk{min-height:38px;padding:5px 12px;font-size:14px;border-radius:10px;border-width:1.5px;background:#fff;color:var(--kok)}.izk:hover{background:#e9eefa}
+.em{font-style:normal;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
+.izk{gap:7px}.izk .em{font-size:22px}.ovoz .em{font-size:32px}

@@ -11,7 +11,7 @@ const XOT='<svg viewBox="0 0 100 100"><path d="M50 6L96 90H4z" fill="#c9252b" st
 const XQ='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#c9252b"/><path d="M33 33l34 34M67 33L33 67" stroke="#fff" stroke-width="11" stroke-linecap="round"/></svg>';
 const nomi=t=>t=='i'?'Imtihon':t=='x'?'Xatolar ustida ishlash':t.slice(1)+'-bilet';
 const xatosoni=()=>X.xato.filter(q=>S[q]).length;
-const KARN='<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const KARN='<i class="em" aria-hidden="true">🔊</i>';
 const korsat=h=>{jim();clearInterval(soat);tur=KT=null;$('bosh').hidden=true;$('menyuga').hidden=false;ish.hidden=false;ish.innerHTML=h;scrollTo(0,0)};
 function bosh(){clearInterval(soat);tur=null;ish.hidden=true;ish.innerHTML='';$('bosh').hidden=false;$('menyuga').hidden=true;
  const n=Object.keys(X.bil).length,x=xatosoni();$('s-bilet').textContent=n?`${BN.length} tadan ${n} tasi yechilgan`:'139 ta biletni birma-bir yechish';$('s-xat').textContent=x?`${x} ta savolni qayta yechish`:'Hozircha xato yo‘q';$('s-nat').textContent=X.jami?`${X.jami} ta javob, ${Math.floor(X.togri*100/X.jami)}% to‘g‘ri`:'Qancha yechganingiz';scrollTo(0,0)}
@@ -55,7 +55,7 @@ function savol(t){const j=X.jar[t];if(!j)return bosh();
  const s=S[j.ids[j.n]];if(!s){j.jav=j.hol[j.n]=0;return savol(t)}const boshqa=navbat(j)!=j.n;
  TR=aralash(s);
  korsat(`<div class="sar"><span>${E(nomi(t))}, ${j.n+1}-savol (${j.ids.length} tadan)</span><span id="soat"></span></div>${raqam(j,j.n)}
- <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran" id="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2 id="matn" tabindex="-1">${E(s[2])}</h2><div class="jav">${TR.map((a,i)=>`<button data-j="${a}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><div id="past" aria-live="polite">${boshqa?'<button class="tashla" data-a="t">Bilmayman, tashlab ketish</button>':''}${j.hol[j.ox]!=null?`<button class="tashla" data-s="${j.ox}">Oldingi javobimni ko‘rish</button>`:''}</div></div></div>`);
+ <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran" id="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2 id="matn" tabindex="-1">${E(s[2])}</h2>${t!='i'&&s[9]?`<div id="oldin"><button class="izk" data-a="iz" aria-expanded="false"><i class="em" aria-hidden="true">🤓</i><span>Izohni ko‘rish</span></button><div hidden>${izohi(s)}</div></div>`:''}<div class="jav">${TR.map((a,i)=>`<button data-j="${a}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><div id="past" aria-live="polite">${boshqa?'<button class="tashla" data-a="t">Bilmayman, tashlab ketish</button>':''}</div></div></div>`);
  tur=t;if(s[5]!=null)oldindan(s);if(t=='i'){const f=()=>{const q=Math.max(0,VAQT-(Date.now()-j.bosh)),e=$('soat');if(e)e.textContent=`Qolgan vaqt: ${Math.floor(q/6e4)}:${String(Math.floor(q/1e3)%60).padStart(2,'0')}`;if(!q)tugat('i','25 daqiqa tugadi.')};f();if(tur)soat=setInterval(f,500)}}
 // ikkala harakat ham savol paytida yuklab qo'yiladi
 let VX=null,VT=null;
@@ -73,7 +73,7 @@ function javob(i){const t=tur,j=X.jar[t];if(!t||!j||j.jav!=null)return;const s=S
  j.jav=i;j.hol[j.n]=ok?1:0;(j.tan??=[])[j.n]=i;(j.tar??=[])[j.n]=TR;j.ox=j.n;if(ok)j.ball++;X.jami++;if(ok)X.togri++;X.xato=X.xato.filter(q=>q!=s[0]);if(!ok)X.xato.push(s[0]);saqla();
  ish.querySelectorAll('.jav button').forEach((b,p)=>{const k=TR[p];b.disabled=true;if(k==s[4])b.className='t';else if(k==i)b.className='x'});
  const y=ish.querySelectorAll('.yo button')[j.n];if(y)y.className=ok?'t':'x';
- $('past').innerHTML=`<p class="izoh">${ok?'To‘g‘ri javob!':`Xato. To‘g‘ri javob: ${H[TR.indexOf(s[4])]}`}</p>${izohi(s)}<button class="keyin" data-a="k">${navbat(j)>=0?'Keyingi savol':'Natijani ko‘rish'}</button>`;
+ $('oldin')?.remove();jim();$('past').innerHTML=`<p class="izoh">${ok?'To‘g‘ri javob!':`Xato. To‘g‘ri javob: ${H[TR.indexOf(s[4])]}`}</p>${izohi(s)}<button class="keyin" data-a="k">${navbat(j)>=0?'Keyingi savol':'Natijani ko‘rish'}</button>`;
  ish.querySelector('.keyin').focus({preventScroll:true});
  // harakat faqat rasmli savolda
  if(s[5]==null){ish.querySelector('.izoh').insertAdjacentHTML('afterbegin',ok?GAL:XQ);otish(t,s,ok,b0);return}
@@ -89,7 +89,7 @@ function yol(){const h=location.hash.slice(1),m=h.match(/^bilet-(\d+)$/);if(m)bi
 const ot=h=>{if(location.hash=='#'+h)yol();else location.hash=h};
 ish.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.o)eshit(b);else if(d.b)ot('bilet-'+d.b);else if(d.q)bilet(+d.q,1);else if(d.j)javob(+d.j);else if(d.s)otib(+d.s);else if(d.r){const x=xatolari(X.kor[d.r]);kor(d.r,x[0])}else if(d.a=='kq'){if(X.jar[KT])savol(KT);else yakun(KT)}
- else if(d.a=='k')savol(tur);else if(d.a=='t')tashla();else if(d.a=='yi')imtihon(1);else if(d.a=='xb')boshla('x',X.xato.filter(q=>S[q]));
+ else if(d.a=='k')savol(tur);else if(d.a=='iz'){const z=b.nextElementSibling;z.hidden=!z.hidden;if(z.hidden)jim();b.querySelector('span').textContent=z.hidden?'Izohni ko‘rish':'Izohni yopish';b.setAttribute('aria-expanded',!z.hidden)}else if(d.a=='t')tashla();else if(d.a=='yi')imtihon(1);else if(d.a=='xb')boshla('x',X.xato.filter(q=>S[q]));
  else if(d.a=='o')$('ochir').innerHTML='<p class="ogoh">Hamma natija va xatolar o‘chadi, qaytarib bo‘lmaydi.</p><button class="xavf" data-a="oh">Ha, o‘chirish</button><button class="och" data-a="yo">Yo‘q, qolsin</button>';
  else if(d.a=='oh'){X=BOSH();saqla();natija()}else if(d.a=='yo')natija()});
 addEventListener('keydown',e=>{if(!tur||e.ctrlKey||e.altKey||e.metaKey)return;const i='1234'.indexOf(e.key);if(i>=0){const b=ish.querySelectorAll('.jav button')[i];if(b&&!b.disabled)javob(+b.dataset.j)}});
