@@ -43,6 +43,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var
 .yo button:hover:not(:disabled){background:#e3ebfb}
 .yo button:disabled{opacity:1;cursor:default}
 .yo button.h{background:var(--oltin);border-color:#a87400;color:#1b2440}
+.yo button.t.h,.yo button.x.h{outline:3px solid var(--oltin);outline-offset:0}
+.ikki>*{flex:1 1 40%!important}
 .yo button.t{background:#14803f;border-color:#0d5f2d;color:#fff}.yo button.x{background:var(--qiz);border-color:#931a1f;color:#fff}
 .sav{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
 .sav.rsiz{grid-template-columns:minmax(0,760px);justify-content:center}
