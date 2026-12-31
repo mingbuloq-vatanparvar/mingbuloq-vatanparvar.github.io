@@ -95,3 +95,10 @@ footer a{color:#fff}footer summary{color:#fff}
 .em{font-style:normal;font-size:24px;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 .olim{width:32px;height:32px;flex:none}
 #ish{touch-action:pan-y pinch-zoom}html{overscroll-behavior-x:none}
+.menyu .mavt{background:#0e6f86;border-color:#0e6f86}.menyu .mavt:hover{background:#0a5668}
+.mg{font-size:20px;margin:24px 0 10px;color:var(--kok)}
+.mav{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.mav button{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;min-height:68px;padding:10px 16px;background:#fff;color:var(--kok);line-height:1.25}
+.mav button:hover{background:#e9eefa}.mav small{font-size:14px;font-weight:600}
+.mav .zor{background:var(--yosh);border-color:var(--yosh);color:#fff}.mav .zor:hover{background:#0f6d36}.mav .yar{background:#fff3d9;border-color:var(--oltin);color:#5b3e05}.mav .dav{border-style:dashed}
+.bil.mq{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.bil.mq button{font-size:19px}
