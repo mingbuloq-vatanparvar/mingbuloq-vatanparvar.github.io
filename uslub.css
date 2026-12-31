@@ -2,7 +2,7 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.5 Montserrat,"Segoe UI",Arial,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(logo.png) center 60%/min(86vw,640px) no-repeat;opacity:.13}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(logo.webp) center 60%/min(86vw,640px) no-repeat;opacity:.13}
 img,video{max-width:100%;display:block}
 [hidden]{display:none!important}
 header{background:var(--kok);color:#fff;padding:10px max(4vw,16px);display:flex;align-items:center;gap:16px;justify-content:space-between;position:sticky;top:0;z-index:5}
