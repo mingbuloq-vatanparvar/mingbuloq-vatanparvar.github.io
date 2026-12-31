@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mingbuloq-vatanparvar.github.io/sitemap.xml
