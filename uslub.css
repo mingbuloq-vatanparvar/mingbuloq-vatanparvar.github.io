@@ -88,11 +88,9 @@ footer a{color:#fff}footer summary{color:#fff}
 .tush{margin-top:12px;padding:14px 16px;border-radius:14px;background:#eef3fd;border:2px solid #b9c9ea;font-size:17px;line-height:1.45;cursor:pointer}
 .tush b{color:var(--kok);font-weight:800}.tush p{margin:4px 0 0}
 .tush.tur{border-color:var(--oltin);background:#fff8e8;cursor:auto}
-.tush.ovozli{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
-.ovoz{flex-direction:column;gap:2px;width:96px;min-height:78px;padding:8px 4px;font-size:14px;border-radius:14px}
-.ovoz svg{width:32px;height:32px}.ovoz.bor{background:var(--oltin);border-color:var(--oltin);color:#1b1503}
-#oldin{margin:-4px 0 14px;text-align:right}#oldin .tush{text-align:left;margin-top:8px;cursor:auto}
-.izk{min-height:38px;padding:5px 12px;font-size:14px;border-radius:10px;border-width:1.5px;background:#fff;color:var(--kok)}.izk:hover{background:#e9eefa}
-.em{font-style:normal;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
-.izk{gap:7px}.izk .em{font-size:22px}.ovoz .em{font-size:32px}
+#oldin{margin:-2px 0 14px}#oldin .tush{margin-top:10px;cursor:auto}
+.izq{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.izk{min-height:44px;padding:4px 12px;font-size:14px;line-height:1.15;gap:7px;border-radius:10px;border-width:1.5px;background:#fff;color:var(--kok)}.izk:hover{background:#e9eefa}
+.izk.ovoz{margin-left:auto}.izk.bor{background:var(--oltin);border-color:#a87400;color:#1b1503}
+.em{font-style:normal;font-size:24px;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif}
 .olim{width:32px;height:32px;flex:none}

@@ -39,15 +39,17 @@ const raqam=(j,h)=>`<nav class="yo" aria-label="Savollar">${j.ids.map((_,i)=>`<b
 const xatolari=j=>j.ids.map((_,i)=>i).filter(i=>j.hol[i]===0&&j.tan&&j.tan[i]!=null);
 const xatokor=t=>{const j=X.kor[t],n=j?xatolari(j).length:0;return n?`<button class="xavf" data-r="${t}">Xato javoblarimni ko‘rish (${n})</button>`:''};
 // izoh: qaysi band va nega shunday
-const izohi=s=>s[9]?`<div class="tush${s[10]?' ovozli':''}"><div><b>${E(s[9][0])}</b><p>${E(s[9][1])}</p></div>${s[10]?`<button class="ovoz" data-o="${s[0]}" aria-label="Ovozli tushuntirish">${KARN}<span>Eshitish</span></button>`:''}</div>`:'';
+const izohi=s=>s[9]?`<div class="tush"><b>${E(s[9][0])}</b><p>${E(s[9][1])}</p></div>`:'';
+const ovozt=s=>s[10]?`<button class="izk ovoz" data-o="${s[0]}">${KARN}<span>Ovozli tushuntirish</span></button>`:'';
+const ovozq=s=>s[10]?`<div class="izq">${ovozt(s)}</div>`:'';
 // ovozli tushuntirish: alohida tugma, qayta bossa to'xtaydi
-let AU=null;const jim=()=>{if(AU){AU.pause();AU=null}ish.querySelectorAll('.ovoz').forEach(b=>{b.classList.remove('bor');b.querySelector('span').textContent='Eshitish'})};
-function eshit(b){const o=b.classList.contains('bor');jim();if(o)return;const a=AU=new Audio(`ovoz/${b.dataset.o}.mp3`);b.classList.add('bor');b.querySelector('span').textContent='To‘xtatish';a.onended=a.onerror=()=>{if(AU==a)jim()};a.play().catch(()=>{if(AU==a)jim()})}
+let AU=null,OT=0;const jim=()=>{if(AU){AU.pause();AU=null}ish.querySelectorAll('.ovoz').forEach(b=>{b.classList.remove('bor');b.querySelector('span').textContent='Ovozli tushuntirish'})};
+function eshit(b){clearTimeout(OT);const o=b.classList.contains('bor');jim();if(o)return;const a=AU=new Audio(`ovoz/${b.dataset.o}.mp3`);b.classList.add('bor');b.querySelector('span').textContent='To‘xtatish';a.onended=a.onerror=()=>{if(AU==a)jim()};a.play().catch(()=>{if(AU==a)jim()})}
 // berilgan javobga qaytib qarash: test davomida ham, tugagandan keyin ham
 function kor(t,p){const ish_=!!X.jar[t],j=X.jar[t]||X.kor[t];if(!j||j.hol[p]==null)return;const s=S[j.ids[p]];if(!s)return;
  const tan=(j.tan||[])[p],tr=(j.tar||[])[p]||[...s[3].keys()],x=xatolari(j),ol=x.filter(i=>i<p).pop(),ke=x.find(i=>i>p),ok=j.hol[p]==1;
  korsat(`<div class="sar"><span>${E(nomi(t))}, ${p+1}-savol: javobingiz</span></div>${raqam(j,p)}
- <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2>${E(s[2])}</h2><div class="jav">${tr.map((a,i)=>`<button disabled class="${a==s[4]?'t':a===tan?'x':''}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><p class="izoh">${ok?'To‘g‘ri javob bergansiz.':`Xato javob bergansiz. To‘g‘risi: ${H[tr.indexOf(s[4])]}`}</p>${izohi(s)}
+ <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2>${E(s[2])}</h2><div class="jav">${tr.map((a,i)=>`<button disabled class="${a==s[4]?'t':a===tan?'x':''}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><p class="izoh">${ok?'To‘g‘ri javob bergansiz.':`Xato javob bergansiz. To‘g‘risi: ${H[tr.indexOf(s[4])]}`}</p>${ovozq(s)}${izohi(s)}
  <div class="qator ikki">${ol!=null?`<button class="och" data-s="${ol}">Oldingi xato</button>`:''}${ke!=null?`<button class="och" data-s="${ke}">Keyingi xato</button>`:''}</div><button class="keyin" data-a="kq">${ish_?'Testni davom ettirish':'Natijaga qaytish'}</button></div></div>`);KT=t}
 // navbatdagi javobsiz savol: avval oldinga, keyin boshidan tashlab ketilganlari; qolmasa -1
 const navbat=j=>{const N=j.ids.length;for(let k=1;k<=N;k++){const p=(j.n+k)%N;if(j.hol[p]==null)return p}return -1};
@@ -56,16 +58,16 @@ function savol(t){const j=X.jar[t];if(!j)return bosh();
  const s=S[j.ids[j.n]];if(!s){j.jav=j.hol[j.n]=0;return savol(t)}const boshqa=navbat(j)!=j.n;
  TR=aralash(s);
  korsat(`<div class="sar"><span>${E(nomi(t))}, ${j.n+1}-savol (${j.ids.length} tadan)</span><span id="soat"></span></div>${raqam(j,j.n)}
- <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran" id="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2 id="matn" tabindex="-1">${E(s[2])}</h2>${t!='i'&&s[9]?`<div id="oldin"><button class="izk" data-a="iz" aria-expanded="false">${OLIM}<span>Izohni ko‘rish</span></button><div hidden>${izohi(s)}</div></div>`:''}<div class="jav">${TR.map((a,i)=>`<button data-j="${a}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><div id="past" aria-live="polite">${boshqa?'<button class="tashla" data-a="t">Bilmayman, tashlab ketish</button>':''}</div></div></div>`);
+ <div class="sav${s[5]==null?' rsiz':''}"><div class="ekran" id="ekran"${s[5]==null?' hidden':''}>${s[5]!=null?`<img src="rasm/${String(s[5]).padStart(4,'0')}.webp" alt="Savol rasmi">`:''}</div><div><h2 id="matn" tabindex="-1">${E(s[2])}</h2>${t!='i'&&s[9]?`<div id="oldin"><div class="izq"><button class="izk" data-a="iz" aria-expanded="false">${OLIM}<span>Izohni ko‘rish</span></button>${ovozt(s)}</div><div hidden>${izohi(s)}</div></div>`:''}<div class="jav">${TR.map((a,i)=>`<button data-j="${a}"><i>${H[i]}</i><span>${E(s[3][a])}</span></button>`).join('')}</div><div id="past" aria-live="polite">${boshqa?'<button class="tashla" data-a="t">Bilmayman, tashlab ketish</button>':''}</div></div></div>`);
  tur=t;if(s[5]!=null)oldindan(s);if(t=='i'){const f=()=>{const q=Math.max(0,VAQT-(Date.now()-j.bosh)),e=$('soat');if(e)e.textContent=`Qolgan vaqt: ${Math.floor(q/6e4)}:${String(Math.floor(q/1e3)%60).padStart(2,'0')}`;if(!q)tugat('i','25 daqiqa tugadi.')};f();if(tur)soat=setInterval(f,500)}}
 // ikkala harakat ham savol paytida yuklab qo'yiladi
 let VX=null,VT=null;
 // javobdan keyin keyingi savolga o'zi o'tadi; odam boshqa sahifaga o'tgan bo'lsa tegmaydi
 // izohni o'qishga vaqt beradi; izohga tegsa to'xtab turadi
-const otish=(t,s,ok,b)=>{const e=ish.querySelector('.keyin'),z=ish.querySelector('.tush');if(!e)return;const r=e.getBoundingClientRect(),kor_=r.bottom<=innerHeight;
+const otish=(t,s,ok,b)=>{const e=ish.querySelector('.keyin'),z=ish.querySelector('.tush');if(!e||AU)return;const r=e.getBoundingClientRect(),kor_=r.bottom<=innerHeight;
  if(!kor_)scrollTo({top:scrollY+r.bottom-innerHeight+16,behavior:'smooth'});
- const o=(s[9]?s[9][1].length:0)*(ok?30:45)+(ok?1500:2500);let u=setTimeout(()=>{if(e.isConnected&&tur==t)savol(t)},Math.max(1200,o-(kor_?Date.now()-b:0)));
- if(z)z.onclick=()=>{clearTimeout(u);z.classList.add('tur')}};
+ const o=(s[9]?s[9][1].length:0)*(ok?30:45)+(ok?1500:2500);OT=setTimeout(()=>{if(e.isConnected&&tur==t)savol(t)},Math.max(1200,o-(kor_?Date.now()-b:0)));
+ if(z)z.onclick=()=>{clearTimeout(OT);z.classList.add('tur')}};
 function oldindan(s){const v=(p,n)=>{const e=document.createElement('video');e.muted=true;e.playsInline=true;e.setAttribute('playsinline','');e.preload='auto';e.src=`klip/${p}${String(n).padStart(4,'0')}.mp4`;return e};VX=s[6]==null?null:v('x',s[6]);VT=s[7]==null?null:v('t',s[7])}
 // tepadagi raqam bosilsa o'sha savolga o'tadi; tashlab ketilgan savol oxirida qaytib chiqadi
 function otib(p){const t=tur||KT,j=X.jar[t]||X.kor[t];if(!t||!j||!(p>=0)||p>=j.ids.length)return;if(j.hol[p]!=null)return kor(t,p);if(!X.jar[t]||tur&&p==j.n)return;j.jav=null;j.n=p;saqla();savol(t)}
@@ -74,7 +76,7 @@ function javob(i){const t=tur,j=X.jar[t];if(!t||!j||j.jav!=null)return;const s=S
  j.jav=i;j.hol[j.n]=ok?1:0;(j.tan??=[])[j.n]=i;(j.tar??=[])[j.n]=TR;j.ox=j.n;if(ok)j.ball++;X.jami++;if(ok)X.togri++;X.xato=X.xato.filter(q=>q!=s[0]);if(!ok)X.xato.push(s[0]);saqla();
  ish.querySelectorAll('.jav button').forEach((b,p)=>{const k=TR[p];b.disabled=true;if(k==s[4])b.className='t';else if(k==i)b.className='x'});
  const y=ish.querySelectorAll('.yo button')[j.n];if(y)y.className=ok?'t':'x';
- $('oldin')?.remove();jim();$('past').innerHTML=`<p class="izoh">${ok?'To‘g‘ri javob!':`Xato. To‘g‘ri javob: ${H[TR.indexOf(s[4])]}`}</p>${izohi(s)}<button class="keyin" data-a="k">${navbat(j)>=0?'Keyingi savol':'Natijani ko‘rish'}</button>`;
+ $('oldin')?.remove();jim();$('past').innerHTML=`<p class="izoh">${ok?'To‘g‘ri javob!':`Xato. To‘g‘ri javob: ${H[TR.indexOf(s[4])]}`}</p>${ovozq(s)}${izohi(s)}<button class="keyin" data-a="k">${navbat(j)>=0?'Keyingi savol':'Natijani ko‘rish'}</button>`;
  ish.querySelector('.keyin').focus({preventScroll:true});
  // harakat faqat rasmli savolda
  if(s[5]==null){ish.querySelector('.izoh').insertAdjacentHTML('afterbegin',ok?GAL:XQ);otish(t,s,ok,b0);return}
@@ -90,7 +92,7 @@ function yol(){const h=location.hash.slice(1),m=h.match(/^bilet-(\d+)$/);if(m)bi
 const ot=h=>{if(location.hash=='#'+h)yol();else location.hash=h};
 ish.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.o)eshit(b);else if(d.b)ot('bilet-'+d.b);else if(d.q)bilet(+d.q,1);else if(d.j)javob(+d.j);else if(d.s)otib(+d.s);else if(d.r){const x=xatolari(X.kor[d.r]);kor(d.r,x[0])}else if(d.a=='kq'){if(X.jar[KT])savol(KT);else yakun(KT)}
- else if(d.a=='k')savol(tur);else if(d.a=='iz'){const z=b.nextElementSibling;z.hidden=!z.hidden;if(z.hidden)jim();b.querySelector('span').textContent=z.hidden?'Izohni ko‘rish':'Izohni yopish';b.setAttribute('aria-expanded',!z.hidden)}else if(d.a=='t')tashla();else if(d.a=='yi')imtihon(1);else if(d.a=='xb')boshla('x',X.xato.filter(q=>S[q]));
+ else if(d.a=='k')savol(tur);else if(d.a=='iz'){const z=b.parentNode.nextElementSibling;z.hidden=!z.hidden;b.querySelector('span').textContent=z.hidden?'Izohni ko‘rish':'Izohni yopish';b.setAttribute('aria-expanded',!z.hidden)}else if(d.a=='t')tashla();else if(d.a=='yi')imtihon(1);else if(d.a=='xb')boshla('x',X.xato.filter(q=>S[q]));
  else if(d.a=='o')$('ochir').innerHTML='<p class="ogoh">Hamma natija va xatolar o‘chadi, qaytarib bo‘lmaydi.</p><button class="xavf" data-a="oh">Ha, o‘chirish</button><button class="och" data-a="yo">Yo‘q, qolsin</button>';
  else if(d.a=='oh'){X=BOSH();saqla();natija()}else if(d.a=='yo')natija()});
 addEventListener('keydown',e=>{if(!tur||e.ctrlKey||e.altKey||e.metaKey)return;const i='1234'.indexOf(e.key);if(i>=0){const b=ish.querySelectorAll('.jav button')[i];if(b&&!b.disabled)javob(+b.dataset.j)}});
