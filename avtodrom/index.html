@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Avtodrom: Mingbuloq Vatanparvar</title><link rel="icon" href="logo-kichik.png"><meta name="description" content="Avtodromda 3D mashinani Startdan Finishgacha haydash mashqi: mexanika va avtomat. Telefonda ham ishlaydi.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap"><link rel="stylesheet" href="uslub.css?v=20270101n">
-<!-- fayl o'zgarsa v= qiymatini yangilang: brauzer eski nusxani ishlatmaydi --><script type="importmap">{"imports":{"three":"./three.module.min.js","./onix.js":"./onix.js?v=20270101n","./motor.js":"./motor.js?v=20270101n","./salon.js":"./salon.js?v=20270101n","./avto3d.js":"./avto3d.js?v=20270101n","./ovoz.js":"./ovoz.js?v=20270101n","./manzara.js":"./manzara.js?v=20270101n","./qoida.js":"./qoida.js?v=20270101n","./piyoda.js":"./piyoda.js?v=20270101n","./reja.js":"./reja.js?v=20270101n","./namangan.js":"./namangan.js?v=20270101n"}}</script></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&display=swap"><link rel="stylesheet" href="uslub.css?v=20270101q">
+<!-- fayl o'zgarsa v= qiymatini yangilang: brauzer eski nusxani ishlatmaydi --><script type="importmap">{"imports":{"three":"./three.module.min.js","./mashina.js":"./mashina.js?v=20270101q","./nexia.js":"./nexia.js?v=20270101q","./fix.js":"./fix.js?v=20270101q","./disk.js":"./disk.js?v=20270101q","./kozgu.js":"./kozgu.js?v=20270101q","./onix.js":"./onix.js?v=20270101q","./motor.js":"./motor.js?v=20270101q","./salon.js":"./salon.js?v=20270101q","./avto3d.js":"./avto3d.js?v=20270101q","./ovoz.js":"./ovoz.js?v=20270101q","./manzara.js":"./manzara.js?v=20270101q","./qoida.js":"./qoida.js?v=20270101q","./piyoda.js":"./piyoda.js?v=20270101q","./reja.js":"./reja.js?v=20270101q","./namangan.js":"./namangan.js?v=20270101q"}}</script></head>
 <body class="k-tashqi kutish">
 <canvas id="c" aria-label="Avtodrom, 3D ko‘rinish"></canvas>
 <div id="tepa">
@@ -20,10 +20,11 @@
 </div>
 <div id="karta"><div id="ki"></div></div>
 <div id="sozl" role="dialog" aria-modal="true" aria-labelledby="sozn" hidden><div id="sozk"><h1 id="sozn">Sozlamalar</h1>
+ <p id="l-ma">Mashina (almashtirsangiz, Startdan boshlanadi)</p><div id="mturi" class="tan" role="group" aria-labelledby="l-ma"><button data-m="onix">Onix</button><button data-m="nexia">Nexia 3</button></div>
  <p id="l-uz">Uzatmalar qutisi</p><div id="uzt" class="tan" role="group" aria-labelledby="l-uz"><button data-a="0">Mexanika</button><button data-a="1">Avtomat</button></div>
  <p id="l-ru">Rulni burish</p><div id="rtur" class="tan" role="group" aria-labelledby="l-ru"><button data-r="0">Aylana rul</button><button data-r="1">Chap va o‘ng tugma</button></div>
  <button id="sozy">Tayyor</button></div></div>
 <div id="burish"><svg viewBox="0 0 100 100"><rect x="34" y="8" width="32" height="58" rx="6" fill="none" stroke="#fff" stroke-width="5"/><path d="M78 40q8 34-30 42M58 72L46 82l12 9" fill="none" stroke="#e0a63c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Telefonni yonboshlating</b></div>
 <div id="yuk">Avtodrom yuklanmoqda…</div>
 <script>function qayta(){let n=0;try{n=+sessionStorage.qayta||0;sessionStorage.qayta=n+1}catch{n=9}if(n<3)return setTimeout(()=>location.reload(),700);const y=document.getElementById('yuk');if(y)y.innerHTML='<button onclick="sessionStorage.qayta=0;location.reload()">Internet uzildi. Qayta yuklash</button>'}</script>
-<script type="module" src="oyin.js?v=20270101n" onerror="qayta()" onload="try{sessionStorage.qayta=0}catch{}"></script></body></html>
+<script type="module" src="oyin.js?v=20270101q" onerror="qayta()" onload="try{sessionStorage.qayta=0}catch{}"></script></body></html>
