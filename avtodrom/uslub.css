@@ -19,7 +19,6 @@ button:focus-visible,a:focus-visible,#rul:focus-visible{outline:4px solid var(--
 #past{position:fixed;left:0;right:0;bottom:0;padding:0 10px max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:10px 8px;align-items:end;pointer-events:none}
 #past>*{pointer-events:auto}
 #rulq{grid-area:2/1;display:grid;gap:6px;justify-items:center}#rul{width:min(40vw,190px);touch-action:none;cursor:grab;display:block;border-radius:50%}
-#togri{min-height:34px;padding:0 12px;font-size:14px;visibility:hidden}#togri.kor{visibility:visible}
 #orta{grid-area:1/1;display:grid;gap:8px;align-self:start}#ped{grid-area:2/2}#quti{grid-area:1/2;justify-self:end}
 .ikki{display:grid;grid-template-columns:50px 74px 50px;gap:6px}.ikki button{display:grid;place-items:center;min-height:56px}.ikki svg{width:28px;fill:#8d99b3}.ikki [aria-pressed=true]{background:#fff0d6}.ikki .yon svg{fill:#f08a00}
 #tez{background:var(--tun);color:#fff;border-radius:12px;text-align:center;padding:5px 6px 7px;line-height:1.05}#tez b{display:block;font-size:25px;font-weight:800;font-variant-numeric:tabular-nums}#tez small{font-size:12.5px;white-space:nowrap}
@@ -35,7 +34,7 @@ button:focus-visible,a:focus-visible,#rul:focus-visible{outline:4px solid var(--
 .pd span{position:absolute;left:0;right:0;bottom:6px;z-index:1;text-shadow:0 1px 2px #0009}
 #ila{--r:#3c6fe0}#tor{--r:var(--qiz)}#gaz{--r:var(--yosh)}
 #ovoz{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}#ovoz svg{width:26px;fill:var(--kok)}#ovoz .tl{fill:none;stroke:var(--kok);stroke-width:2.2;stroke-linecap:round}#ovoz[aria-pressed=false] .tl{display:none}
-.kutish #past,.kutish #oyna,.kutish #yol,.kutish #togri,.kutish #ovoz{visibility:hidden}
+.kutish #past,.kutish #oyna,.kutish #yol,.kutish #ovoz{visibility:hidden}
 #karta{position:fixed;inset:0;display:grid;place-items:end center;padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom));pointer-events:none}#karta[hidden]{display:none}
 #ki{pointer-events:auto;background:#fff;border-radius:18px;padding:20px;width:100%;max-width:460px;max-height:78vh;overflow:auto}
 #ki h1{font-size:25px;line-height:1.15;font-weight:800;margin:0 0 10px;text-wrap:balance}#ki p{margin:0 0 12px;font-weight:600}#ki ol,#ki ul{margin:0 0 16px;padding-left:22px}#ki li{margin:5px 0}
@@ -48,7 +47,7 @@ button:focus-visible,a:focus-visible,#rul:focus-visible{outline:4px solid var(--
 #avar{min-height:40px;display:grid;place-items:center}#avar svg{width:28px;fill:var(--qiz)}#avar[aria-pressed=true]{background:#ffd9d6}
 .kutish #jar{visibility:hidden}
 /* mexanika yoki avtomat */
-.qat{flex-wrap:wrap}#uzt{flex:1 0 100%;display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--kok)}#uzt button{flex:1;min-height:36px;background:none;color:#fff;border-radius:10px;font-size:15px}#uzt .bor{background:var(--oltin);color:#1b1503}
+.qat{flex-wrap:wrap}
 #quti [data-s]{display:none}.avt #quti [data-s]{display:block}.avt #quti [data-g],.avt #quti svg,.avt #ila{display:none}
 .avt #quti{grid-template-columns:54px;grid-template-rows:repeat(4,31px)}.avt #ped{grid-template-columns:repeat(2,76px)}
 #past{grid-template-columns:auto 1fr auto auto;justify-content:normal;padding:0 max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}#rulq,#orta,#quti,#ped{grid-row:1}#rulq{grid-column:1}#orta{grid-column:2;justify-self:center;align-self:end}#quti{grid-column:3}#ped{grid-column:4;grid-template-columns:repeat(3,62px)}#rul{width:min(42vh,190px)}
@@ -57,7 +56,7 @@ button:focus-visible,a:focus-visible,#rul:focus-visible{outline:4px solid var(--
 @media (pointer:coarse) and (orientation:portrait){#burish{display:grid}}
 @media (max-height:560px){
  #karta{place-items:end}#ki{max-width:430px;padding:14px;max-height:84vh}#ki h1{font-size:20px}#ki li{margin:3px 0;font-size:15px}#xabar{top:47%;font-size:16px;padding:9px 16px}
- #tepa{grid-template-columns:270px minmax(0,1fr) auto;gap:6px 8px;padding-top:max(6px,env(safe-area-inset-top))}.qat{width:270px;gap:6px}#orqaga img{width:34px;height:34px}#kam button{min-height:36px;font-size:14px}#uzt button{min-height:28px;font-size:13px}#uzt{padding:3px}#ovoz{width:40px;height:40px}
+ #tepa{grid-template-columns:270px minmax(0,1fr) auto;gap:6px 8px;padding-top:max(6px,env(safe-area-inset-top))}.qat{width:270px;gap:6px}#orqaga img{width:34px;height:34px}#kam button{min-height:36px;font-size:14px}#ovoz{width:40px;height:40px}
  #yol{padding:5px 10px;gap:8px;min-height:44px;font-size:14px}#yol small,#jar small{font-size:12px}#raq{width:28px;height:28px}#jar{padding:5px 10px;font-size:14px;max-width:190px}#oyna{width:44vw}
  .pd{height:136px}#ped{grid-template-columns:repeat(3,58px)}#rul{width:148px}#orta{gap:6px}#avar,#kalit,#kamar{min-height:36px}.ikki button{min-height:48px}}
 @media (max-width:720px) and (max-height:560px){#ped{grid-template-columns:repeat(3,50px)}#quti{grid-template-columns:repeat(3,38px)}#rul{width:128px}.ikki{grid-template-columns:42px 70px 42px}#past{gap:6px}#tepa{grid-template-columns:240px minmax(0,1fr) auto}.qat{width:240px}}
@@ -72,3 +71,13 @@ button:focus-visible,a:focus-visible,#rul:focus-visible{outline:4px solid var(--
 html,body{position:fixed;inset:0;width:100%}body{touch-action:none}#ki{touch-action:pan-y;overscroll-behavior:contain}
 @media (pointer:coarse){#past{padding-bottom:max(30px,calc(env(safe-area-inset-bottom) + 14px))}}
 @media (pointer:coarse) and (max-height:350px){.pd{height:118px}#rul{width:120px}.avt #quti{grid-template-rows:repeat(4,26px)}#quti{grid-template-rows:33px 28px 33px}.ikki button{min-height:42px}#avar,#kalit,#kamar{min-height:32px}#orta{gap:4px}}
+/* sozlamalar */
+#sozb{display:flex;align-items:center;gap:7px;min-height:40px;padding:0 15px 0 11px;font-size:15px}#sozb svg{width:22px;fill:#fff;stroke:var(--kok);stroke-width:2.4;stroke-linecap:round}
+#xabar{z-index:8}#sozl{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:12px;background:#0b2150a6}
+#sozk{background:#fff;border-radius:18px;padding:18px 20px 20px;width:100%;max-width:460px;max-height:94vh;overflow:auto}#sozk h1{font-size:22px;line-height:1.15;font-weight:800;margin:0 0 12px}#sozk p{margin:0 0 6px}
+.tan{display:flex;gap:4px;padding:4px;border-radius:14px;background:#e6ebf5;margin-bottom:14px}.tan button{flex:1;min-height:46px;background:none;font-size:15px;border-radius:10px}.tan .bor{background:var(--oltin);color:#1b1503}
+#sozy{width:100%;min-height:50px;background:var(--kok);color:#fff;font-size:17px;margin-top:4px}
+/* rul o'rnida chap va o'ng tugma */
+#rult{display:none;gap:8px}.rtug #rult{display:flex}.rtug #rul{display:none}#rult button{width:84px;height:clamp(118px,21vh,176px);background:#24304a;display:grid;place-items:center}#rult svg{width:46px;fill:none;stroke:#fff;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}#rult .bor{background:var(--oltin)}#rult .bor svg{stroke:#1b1503}
+@media (max-height:560px){#sozb{min-height:36px;font-size:14px}#sozk{padding:12px 16px 14px}#sozk h1{font-size:19px;margin-bottom:8px}.tan{margin-bottom:10px}.tan button{min-height:44px}#sozy{min-height:46px}#rult button{width:72px;height:124px}}
+@media (max-width:720px) and (max-height:560px){#rult button{width:62px;height:118px}}
