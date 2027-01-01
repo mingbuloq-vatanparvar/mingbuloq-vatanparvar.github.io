@@ -113,5 +113,5 @@ ish.addEventListener('touchend',e=>{if(!SB)return;const q=e.changedTouches[0],x=
 ish.addEventListener('touchcancel',()=>{SB=null});
 addEventListener('keydown',e=>{if(!tur||e.ctrlKey||e.altKey||e.metaKey)return;const i='1234'.indexOf(e.key);if(i>=0){const b=ish.querySelectorAll('.jav button')[i];if(b&&!b.disabled)javob(+b.dataset.j)}});
 addEventListener('hashchange',()=>{if(BN.length)yol()});
-fetch('savollar.json?v=1798722347').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{for(const d of D){S[d[0]]=d;(BIL[d[1]]??=[]).push(d[0]);if(d[11])(MQ[d[11]]??=[]).push(d[0])}for(const k in MQ)MQ[k]=bolak(MQ[k]);BN=Object.keys(BIL).map(Number).sort((a,b)=>a-b);yol()}).catch(()=>{korsat('<h1>Savollar yuklanmadi</h1><p>Internetni tekshirib, sahifani qayta oching.</p><div class="qator"><a class="tug" href="">Qayta yuklash</a></div>')});
+fetch('savollar.json?v=1798820831').then(r=>{if(!r.ok)throw 0;return r.json()}).then(D=>{for(const d of D){S[d[0]]=d;(BIL[d[1]]??=[]).push(d[0]);if(d[11])(MQ[d[11]]??=[]).push(d[0])}for(const k in MQ)MQ[k]=bolak(MQ[k]);BN=Object.keys(BIL).map(Number).sort((a,b)=>a-b);yol()}).catch(()=>{korsat('<h1>Savollar yuklanmadi</h1><p>Internetni tekshirib, sahifani qayta oching.</p><div class="qator"><a class="tug" href="">Qayta yuklash</a></div>')});
 }
