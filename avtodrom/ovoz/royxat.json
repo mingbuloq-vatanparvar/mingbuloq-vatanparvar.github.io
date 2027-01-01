@@ -1,0 +1,56 @@
+{
+ "manba": "Dodge Challenger SRT, JorisDJN, CC0 1.0, freesound.org/people/JorisDJN/sounds/760645",
+ "halqa": [
+  {
+   "fayl": "salt.mp3",
+   "ayl": 600,
+   "gaz": 0,
+   "bosh": 0.12,
+   "uzun": 6.89225
+  },
+  {
+   "fayl": "yengil1.mp3",
+   "ayl": 1240,
+   "gaz": 0,
+   "bosh": 0.12,
+   "uzun": 2.41909
+  },
+  {
+   "fayl": "yengil2.mp3",
+   "ayl": 1900,
+   "gaz": 0,
+   "bosh": 0.12,
+   "uzun": 4.98881
+  },
+  {
+   "fayl": "yengil3.mp3",
+   "ayl": 2380,
+   "gaz": 0,
+   "bosh": 0.12,
+   "uzun": 2.87178
+  },
+  {
+   "fayl": "gaz1.mp3",
+   "ayl": 1720,
+   "gaz": 1,
+   "bosh": 0.12,
+   "uzun": 2.22081
+  },
+  {
+   "fayl": "gaz2.mp3",
+   "ayl": 2350,
+   "gaz": 1,
+   "bosh": 0.12,
+   "uzun": 1.98138
+  },
+  {
+   "fayl": "gaz3.mp3",
+   "ayl": 3000,
+   "gaz": 1,
+   "bosh": 0.12,
+   "uzun": 1.327
+  }
+ ],
+ "yoqish": "yoqish.mp3",
+ "ochish": "ochish.mp3"
+}

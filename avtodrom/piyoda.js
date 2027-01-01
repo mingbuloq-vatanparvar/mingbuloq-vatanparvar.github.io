@@ -1,0 +1,9 @@
+// O'tish joyidagi piyoda: yurish harakati bilan
+export function piyoda(T,s){const g=new T.Group(),S=(c,r=.8)=>new T.MeshStandardMaterial({color:c,roughness:r}),teri=S('#c98f6b',.6),soch=S('#1d1713'),kurt=S('#b5452e'),shim=S('#26324a'),poy=S('#e9e9e6',.5),q=(G,m,x,y,z,o=g)=>{const a=new T.Mesh(G,m);a.position.set(x,y,z);a.castShadow=true;o.add(a);return a};
+ const tan=q(new T.CapsuleGeometry(.155,.36,6,18),kurt,0,1.17,0);tan.scale.set(1.18,1,.78);q(new T.CapsuleGeometry(.135,.08,6,16),shim,0,.90,0).scale.set(1.12,1,.85);q(new T.CylinderGeometry(.05,.055,.1,14),teri,0,1.46,0);
+ const bosh=q(new T.SphereGeometry(.105,22,18),teri,0,1.595,.005);bosh.scale.set(.88,1.16,1);const so=q(new T.SphereGeometry(.112,22,14,0,7,0,1.75),soch,0,1.622,-.014);so.scale.set(.92,1.1,1.02);so.rotation.x=-.28;q(new T.SphereGeometry(.017,8,8),teri,0,1.585,.108);
+ const oyoq=[],qol=[];for(const k of[1,-1]){const o=new T.Group();o.position.set(k*.085,.88,0);g.add(o);q(new T.CapsuleGeometry(.072,.30,5,14),shim,0,-.20,0,o);const t=new T.Group();t.position.y=-.42;o.add(t);q(new T.CapsuleGeometry(.055,.28,5,14),shim,0,-.17,0,t);const p=q(new T.CapsuleGeometry(.045,.14,5,12),poy,0,-.405,.05,t);p.rotation.x=Math.PI/2;oyoq.push([o,t,k]);
+  const b=new T.Group();b.position.set(k*.215,1.38,0);b.rotation.z=k*.09;g.add(b);q(new T.CapsuleGeometry(.047,.22,5,12),kurt,0,-.13,0,b);const c=new T.Group();c.position.y=-.27;c.rotation.x=-.35;b.add(c);q(new T.CapsuleGeometry(.038,.18,5,12),kurt,0,-.10,0,c);q(new T.SphereGeometry(.043,12,10),teri,0,-.245,0,c);qol.push([b,k])}
+ g.visible=false;s.add(g);
+ // x,z: joyi, yo: yurish burchagi, m: bosib o'tgan masofa, yur: yuryaptimi
+ return{g,set(x,z,yo,m,yur){g.position.set(x,yur?Math.abs(Math.sin(m*4.4))*.018:0,z);g.rotation.y=yo;const f=Math.sin(m*4.4),A=yur?1:0;for(const[o,t,k]of oyoq){o.rotation.x=-f*k*.50*A;t.rotation.x=Math.max(0,Math.cos(m*4.4)*k*-1)*.75*A+.04}for(const[b,k]of qol)b.rotation.x=f*k*.42*A}}}

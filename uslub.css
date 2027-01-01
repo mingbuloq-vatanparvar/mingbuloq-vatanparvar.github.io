@@ -102,3 +102,4 @@ footer a{color:#fff}footer summary{color:#fff}
 .mav button:hover{background:#e9eefa}.mav small{font-size:14px;font-weight:600}
 .mav .zor{background:var(--yosh);border-color:var(--yosh);color:#fff}.mav .zor:hover{background:#0f6d36}.mav .yar{background:#fff3d9;border-color:var(--oltin);color:#5b3e05}.mav .dav{border-style:dashed}
 .bil.mq{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.bil.mq button{font-size:19px}
+.menyu .avm{background:#8a4b12;border-color:#8a4b12}.menyu .avm:hover{background:#6e3a0c}
