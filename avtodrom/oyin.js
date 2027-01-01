@@ -28,7 +28,7 @@ const KU=new T.Group();KU.rotation.order='YXZ';{const g=Object.values(M.W).map(w
 // shina tutuni
 const TUT=Array.from({length:HI?18:9},()=>{const o=new T.Sprite(new T.SpriteMaterial({map:nur,color:'#d9dbdd',transparent:true,opacity:0,depthWrite:false}));o.visible=false;o.y=0;s.add(o);return{o,t:9,x:0,z:0}});let tutN=0,tutT=0;
 /* ---- holat ---- */
-let kam='tashqi',on=0,H,tovush;const kn={gaz:0,tor:0,ila:0,chap:0,ong:0},kb={gaz:0,tor:0,ila:0};let ovoz=1,dv,avt=0;try{avt=+localStorage.avtodrom_avt||0}catch{}let look=[0,0],orb=[0,0];
+let kam='tashqi',on=0,H,tovush;const qul={gaz:0,tor:0},kn={gaz:0,tor:0,ila:0,chap:0,ong:0},kb={gaz:0,tor:0,ila:0};let ovoz=1,dv,avt=0;try{avt=+localStorage.avtodrom_avt||0}catch{}let look=[0,0],orb=[0,0];
 const yangi=()=>({avt,sel:avt?'P':'N',x:START[0],z:START[1],h:START[2],y:0,q:0,avar:0,kamar:0,mashq:0,tos:0,kat:0,v:0,rul:0,g:0,w:SALT,mot:1,ochdi:0,sig:'',spin:0,spinF:0,sir:0,vg:0,ax:0,ay:0,ob:0,obv:0,en:0,env:0,hs:0,hsv:0,chiy:0,yurdi:0,t:0,ust:ustunlar.map(()=>0),tog:0,Q:null});H=yangi();
 const bip=(f,d,v=.12)=>{if(!tovush||!ovoz)return;const o=tovush.createOscillator(),g=tovush.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,tovush.currentTime);g.gain.exponentialRampToValueAtTime(.001,tovush.currentTime+d);o.connect(g).connect(tovush.destination);o.start();o.stop(tovush.currentTime+d)};
 let xt;const xabar=(m,yax)=>{const e=$('xabar');e.textContent=m;e.className='kor'+(yax?' yax':'');clearTimeout(xt);xt=setTimeout(()=>e.className='',1900)};
@@ -40,9 +40,11 @@ const xato=(m,b,x)=>{
  if(!H.Q)return;xabar(b?`${m}: +${b} ball`:m);bip(210,.5,.25);navigator.vibrate?.(180);$('ball').textContent=H.Q.ball;$('oxs').textContent=b?`${m}: +${b}`:m;$('jar').classList.add('bor')};
 /* ---- fizika: orqa o'q markazi atrofida velosiped modeli ---- */
 const nuq=(a,b)=>{const S=Math.sin(H.h),C=Math.cos(H.h);return[H.x+b*S+a*C,H.z+b*C-a*S]}; // a: chapga, b: oldinga
+// qulf: pedal eng yuqoridan ham oshirib surilsa bosilgan holda qoladi; yana tegilsa yoki ikkinchi pedal bosilsa bo'shaydi
+const boshat=k=>{const o=k=='gaz'?'tor':'gaz';if(qul[o]){qul[o]=0;kn[o]=0}};
 function qadam(d){
  // klaviatura: pedal bosib turgan sari chuqurlashadi; ilashish qo'yib yuborilsa sekin qaytadi
- for(const k of['gaz','tor'])if(kb[k]==1)kn[k]=Math.min(1,k=='gaz'?Math.max(.3,kn[k])+d*2.5:kn[k]+d*1.6);else if(kb[k]==2){kb[k]=0;kn[k]=0}
+ for(const k of['gaz','tor'])if(kb[k]==1){qul[k]=0;boshat(k);kn[k]=Math.min(1,k=='gaz'?Math.max(.3,kn[k])+d*2.5:kn[k]+d*1.6)}else if(kb[k]==2){kb[k]=0;kn[k]=0}
  if(kb.ila==1)kn.ila=Math.min(1,kn.ila+d*6);else if(kb.ila==2){kn.ila-=d*(kn.ila>.72?2:.3);if(kn.ila<=.25)kn.ila=kb.ila=0}
  const ox=[H.x,H.z,H.h];kn.qiya=H.q;if(motor(H,kn,d)){H.ochdi++;H.Q.xato('Motor o‘chdi',5)}
  if(kn.chap||kn.ong){H.tog=0;const yo=kn.ong-kn.chap;H.bos=Math.min(1,(H.bos||0)+d/.3);H.rul=cl(H.rul+yo*(280+620*H.bos)*(H.rul*yo<0?1.3:1)*d,-RUL,RUL)}else{if(H.bos)H.tog=1;H.bos=0} // tugma qo'yib yuborilsa rul o'zi markazga qaytadi
@@ -85,8 +87,8 @@ const yol=()=>{const j=Math.abs(H.v)<.05,ila=kn.ila>.72,Q=H.Q,{YUR,S40,S20,bosq:
  if(m==10)return Q.s>S20-24?'20 belgisigacha tezlikni 20 dan pastga tushiring':Q.s<S40-OLDI?'Tezlashish belgilariga yaqinlashing':Q.s<S40+10&&!(Q.t2&&Q.t20)?H.avt?'10 metr ichida tezlikni 20 dan oshiring':'10 metr ichida 2-uzatmaga o‘ting va 20 dan oshiring':'Tezlikni 20–40 km/soatda ushlang';
  return{1:'Start chizig‘idan o‘ting',2:'Piyodalar o‘tish joyidan o‘ting',3:Q.nav>1?'Orqaga ketmasdan qo‘zg‘aling va pastga tushing':'Estakadaga chiqing',4:'Oxirigacha boring, tepadan chapga buriling',6:'Chorrahaga yaqinlashing',7:'Ilon izi: chiziqni bosmasdan yuring',9:Q.nav>5?'Temir yo‘ldan to‘xtamasdan o‘ting':'Temir yo‘lga yaqinlashing',11:'Pastki yo‘ldan yuring',12:H.sig=='r'?'Finish chizig‘idan o‘ting':'O‘ng chiroqni yoqing va Finishga boring'}[m]};
 /* ---- kartalar ---- */
-const karta=h=>{on=0;for(const k in kn)kn[k]=0;for(const k in kb)kb[k]=0;$('ki').innerHTML=h;$('karta').hidden=false;B.classList.add('kutish')};
-let kirK=0;function kirish(){kirK=1;karta('<h1>Avtodrom: Startdan Finishgacha</h1><ul><li><b>Gaz va tormoz:</b> pastidan ushlasangiz sekin, tepasidan ushlasangiz to‘liq bosiladi.</li>'+(avt?'<li><b>Avtomat:</b> tormozni bosib turib D ni tanlang. Tormozni qo‘yib yuborsangiz mashina o‘zi sekin yuradi.</li><li><b>P</b> turish, <b>R</b> orqaga, <b>N</b> neytral, <b>D</b> oldinga. Almashtirishdan oldin to‘xtang.</li>':'<li><b>Ilashish (stsepleniye):</b> bir bossangiz to‘liq bosiladi va turib qoladi. Pastga sekin surib qo‘yib yuboring.</li><li><b>Uzatma:</b> faqat ilashish bosilganda almashadi.</li>')+'<li><b>Yo‘l:</b> ko‘k strelkalar bo‘yicha yuring. Boks va parallel to‘xtashda uchta joydan xohlaganingizni tanlang.</li>'+(TEL?'':'<li><b>Klaviatura:</b> W gaz, bo‘sh joy (Space) tormoz, '+(avt?'1 – D, R, N va P uzatma':'Z ilashish, 1–5, N va R uzatma')+', A va D rul, Q va E burilish chirog‘i, F avariya chirog‘i, B kamar, M motor, C kamera.</li>')+'</ul><button id="bosh">Boshlash</button>');$('bosh').onclick=boshla}
+const karta=h=>{on=0;qul.gaz=qul.tor=0;for(const k in kn)kn[k]=0;for(const k in kb)kb[k]=0;$('ki').innerHTML=h;$('karta').hidden=false;B.classList.add('kutish')};
+let kirK=0;function kirish(){kirK=1;karta('<h1>Avtodrom: Startdan Finishgacha</h1><ul><li><b>Gaz va tormoz:</b> pastidan ushlasangiz sekin, tepasidan ushlasangiz to‘liq bosiladi. Tepadan ham oshirib sursangiz, bosilgan holda qoladi, yana bossangiz bo‘shaydi.</li>'+(avt?'<li><b>Avtomat:</b> tormozni bosib turib D ni tanlang. Tormozni qo‘yib yuborsangiz mashina o‘zi sekin yuradi.</li><li><b>P</b> turish, <b>R</b> orqaga, <b>N</b> neytral, <b>D</b> oldinga. Almashtirishdan oldin to‘xtang.</li>':'<li><b>Ilashish (stsepleniye):</b> bir bossangiz to‘liq bosiladi va turib qoladi. Pastga sekin surib qo‘yib yuboring.</li><li><b>Uzatma:</b> faqat ilashish bosilganda almashadi.</li>')+'<li><b>Yo‘l:</b> ko‘k strelkalar bo‘yicha yuring. Boks va parallel to‘xtashda uchta joydan xohlaganingizni tanlang.</li>'+(TEL?'':'<li><b>Klaviatura:</b> W gaz, bo‘sh joy (Space) tormoz, '+(avt?'1 – D, R, N va P uzatma':'Z ilashish, 1–5, N va R uzatma')+', A va D rul, Q va E burilish chirog‘i, F avariya chirog‘i, B kamar, M motor, C kamera.</li>')+'</ul><button id="bosh">Boshlash</button>');$('bosh').onclick=boshla}
 function boshla(){kirK=0;try{tovush??=new(window.AudioContext||window.webkitAudioContext)();tovush.resume();dvig()}catch{}
  if(TEL)try{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen)?.call(e)?.then?.(()=>screen.orientation?.lock?.('landscape')?.catch(()=>{})).catch?.(()=>{})}catch{}
  $('xabar').className='';H=yangi();H.Q=qoida(xato);look=[0,0];orb=[0,0];$('ball').textContent=0;$('oxs').textContent='';$('jar').classList.remove('bor');$('kamar').hidden=false;$('karta').hidden=true;B.classList.remove('kutish');on=1;ch=H.h;bip(700,.12)}
@@ -100,33 +102,35 @@ function tugadi(){const Q=H.Q,v=Math.round(H.t),vq=v>59?`${Math.floor(v/60)} daq
  bip(yiq?260:660,.2);setTimeout(()=>bip(yiq?180:880,.35),160);
  karta(`<h1 class="${yiq?'yom':'yax'}">${yiq?'Topshirmadi':'Topshirdi'}. Jarima: ${Q.ball} ball</h1><p>Vaqt: ${vq}</p>${yiq?`<p>Topshirmadi sababi:</p>${el(Q.yiq.map(m=>({m})))}`:''}${bal.length?`<p>Jarima ballari:</p>${el(bal,1)}`:''}${es.length?`<p>Ballsiz eslatmalar:</p>${el(es)}`:''}${NIZ}<button id="bosh">Boshidan haydash</button>`);$('bosh').onclick=boshla}
 /* ---- boshqaruv ---- */
+// telefonda bir barmoq pedalda turganda ikkinchi barmoqdan "click" kelmaydi, shuning uchun tugmalar tegilgan zahoti ishlaydi (click: faqat klaviatura uchun)
+const bos=(e,f)=>{e.onpointerdown=x=>{if(x.button)return;x.preventDefault();f()};e.onclick=x=>{if(!x.detail)f()}};
 const kamera=k=>{kam=k;B.className=B.className.replace(/k-\w+/,'k-'+k);look=[0,0];orb=[0,0];document.querySelectorAll('#kam button').forEach(b=>{b.classList.toggle('bor',b.dataset.k==k);b.setAttribute('aria-pressed',b.dataset.k==k)});olcham()};
-document.querySelectorAll('#kam button').forEach(b=>b.onclick=()=>kamera(b.dataset.k));
+document.querySelectorAll('#kam button').forEach(b=>bos(b,()=>kamera(b.dataset.k)));
 const tanla=s=>{if(!on||s==H.sel)return;const j=Math.abs(H.v)<.3;if(H.sel=='P'&&kn.tor<.1){bip(150,.25,.2);return xabar('Avval tormozni bosing')}if(!j&&(s=='P'||s=='R'&&H.v>0||s=='D'&&H.v<0))return xabar('Avval mashinani to‘xtating');H.sel=s;if(s=='P'||s=='N')H.g=0;bip(300,.06)};
 const rejim=a=>{a=+a;if(a==avt)return korsat();if(on&&Math.abs(H.v)>.3){bip(150,.25,.2);return xabar('Avval mashinani to‘xtating')}avt=a;try{localStorage.avtodrom_avt=a}catch{}H.avt=a;H.g=0;H.sel=a?'P':'N';H.mot=1;H.w=SALT;H.sir=0;kn.ila=kb.ila=0;korsat();if(on)xabar(a?'Avtomat uzatma':'Mexanik uzatma',1);else if(kirK)kirish()};
 const korsat=()=>{B.classList.toggle('avt',!!avt);SL.avto(avt);document.querySelectorAll('#uzt button').forEach(b=>{b.classList.toggle('bor',+b.dataset.a==avt);b.setAttribute('aria-pressed',+b.dataset.a==avt)})};
-document.querySelectorAll('#uzt button').forEach(b=>b.onclick=()=>{rejim(b.dataset.a);b.blur()});
+document.querySelectorAll('#uzt button').forEach(b=>bos(b,()=>rejim(b.dataset.a)));
 const uzat=g=>{if(avt)return tanla(g>0?'D':g<0?'R':'N');if(!on||g==H.g)return;if(g&&kn.ila<.72){bip(150,.25,.2);return xabar('Avval ilashishni to‘liq bosing')}if(g&&Math.abs(H.v)>.3&&(g<0||H.v<0))return xabar('Avval mashinani to‘xtating');H.g=g;bip(300,.06)};
-document.querySelectorAll('#quti [data-g]').forEach(b=>b.onclick=()=>uzat(+b.dataset.g));document.querySelectorAll('#quti [data-s]').forEach(b=>b.onclick=()=>tanla(b.dataset.s));korsat();
-const yoq=()=>{if(!on||H.mot)return;if(H.g&&kn.ila<.72)return xabar('Avval ilashishni bosing yoki neytralga o‘ting');H.mot=1;H.w=SALT};$('kalit').onclick=yoq;
-const kamar=()=>{if(on&&!H.kamar){H.kamar=1;$('kamar').hidden=true;bip(900,.05,.15);setTimeout(()=>bip(1300,.06,.15),70)}};$('kamar').onclick=kamar;
+document.querySelectorAll('#quti [data-g]').forEach(b=>bos(b,()=>uzat(+b.dataset.g)));document.querySelectorAll('#quti [data-s]').forEach(b=>bos(b,()=>tanla(b.dataset.s)));korsat();
+const yoq=()=>{if(!on||H.mot)return;if(H.g&&kn.ila<.72)return xabar('Avval ilashishni bosing yoki neytralga o‘ting');H.mot=1;H.w=SALT};bos($('kalit'),yoq);
+const kamar=()=>{if(on&&!H.kamar){H.kamar=1;$('kamar').hidden=true;bip(900,.05,.15);setTimeout(()=>bip(1300,.06,.15),70)}};bos($('kamar'),kamar);
 $('ovoz').onclick=()=>{ovoz=!ovoz;$('ovoz').setAttribute('aria-pressed',!!ovoz)};
 // motor ovozi
 function dvig(){dv??=ovoztizim(tovush)}
 const dvov=()=>dv&&dv.set(AYL(H.w),kn.gaz,H.v,!!H.mot,on&&!!ovoz,kam=="salon",H.chiy,H.sir?Math.abs(H.vg-H.v):0);
-const sig=k=>{if(on)H.sig=H.sig==k?'':k},avar=()=>{if(on)H.avar=!H.avar};$('avar').onclick=avar;$('s-l').onclick=()=>sig('l');$('s-r').onclick=()=>sig('r');
+const sig=k=>{if(on)H.sig=H.sig==k?'':k},avar=()=>{if(on)H.avar=!H.avar};bos($('avar'),avar);bos($('s-l'),()=>sig('l'));bos($('s-r'),()=>sig('r'));
 // darajali pedallar: gaz va tormoz barmoq balandligiga qarab, qo'yib yuborilsa qaytadi; ilashish qo'yilgan joyida qoladi
 for(const k of['gaz','tor','ila']){const e=$(k);let id=null,y0,l0;const dar=x=>{const b=e.getBoundingClientRect();return cl((b.bottom-10-x.clientY)/(b.height-32),.06,1)};
- e.onpointerdown=x=>{x.preventDefault();if(!on)return;id=x.pointerId;try{e.setPointerCapture(id)}catch{}kb[k]=0;if(k=='ila'){if(kn.ila<.06)kn.ila=1;y0=x.clientY;l0=kn.ila}else kn[k]=dar(x)};
- e.onpointermove=x=>{if(x.pointerId!==id)return;kn[k]=k=='ila'?cl(l0-(x.clientY-y0)/(e.clientHeight-20),0,1):dar(x)};
- e.onpointerup=e.onpointercancel=e.onlostpointercapture=()=>{id=null;if(k!='ila')kn[k]=0};e.oncontextmenu=x=>x.preventDefault()}
+ e.onpointerdown=x=>{x.preventDefault();if(!on)return;id=x.pointerId;try{e.setPointerCapture(id)}catch{}kb[k]=0;if(k!='ila'){qul[k]=0;boshat(k);y0=x.clientY}if(k=='ila'){if(kn.ila<.06)kn.ila=1;y0=x.clientY;l0=kn.ila}else kn[k]=dar(x)};
+ e.onpointermove=x=>{if(x.pointerId!==id)return;if(k=='ila'){kn[k]=cl(l0-(x.clientY-y0)/(e.clientHeight-20),0,1);return}kn[k]=dar(x);const t=e.getBoundingClientRect().top,q=x.clientY<t+4&&y0-x.clientY>12?1:x.clientY>t+24?0:qul[k];if(q&&!qul[k]){bip(900,.06,.12);navigator.vibrate?.(35);xabar((k=='gaz'?'Gaz':'Tormoz')+' bosilgan holda qoldi. Bo‘shatish uchun yana bosing',1)}qul[k]=q};
+ e.onpointerup=e.onpointercancel=e.onlostpointercapture=()=>{if(id===null)return;id=null;if(k!='ila'&&!qul[k])kn[k]=0};e.oncontextmenu=x=>x.preventDefault()}
 {const e=$('rul');let a0,id=null;const bur=x=>{const b=e.getBoundingClientRect();return Math.atan2(x.clientY-b.top-b.height/2,x.clientX-b.left-b.width/2)/R};
  e.onpointerdown=x=>{x.preventDefault();id=x.pointerId;e.setPointerCapture(id);a0=bur(x);H.tog=0};e.onpointermove=x=>{if(x.pointerId!==id)return;const a=bur(x),d=((a-a0+540)%360)-180;a0=a;H.rul=cl(H.rul+d*1.6,-RUL,RUL)};e.onpointerup=e.onpointercancel=()=>id=null}
-$('togri').onclick=()=>H.tog=1;
+bos($('togri'),()=>H.tog=1);
 {const e=$('c');let id=null,p;e.onpointerdown=x=>{id=x.pointerId;p=[x.clientX,x.clientY];e.setPointerCapture(id)};e.onpointermove=x=>{if(x.pointerId!==id)return;const dx=x.clientX-p[0],dy=x.clientY-p[1];p=[x.clientX,x.clientY];if(kam=='salon'){look[0]=cl(look[0]+dx*.35,-165,165);look[1]=cl(look[1]+dy*.25,-40,30)}else if(kam=='tashqi'){orb[0]-=dx*.4;orb[1]=cl(orb[1]+dy*.25,-16,50)}};e.onpointerup=e.onpointercancel=()=>{id=null;if(kam=='salon')look=[0,0]}}
 const TG={ArrowUp:'gaz',KeyW:'gaz',Space:'tor',ArrowDown:'tor',KeyS:'tor',ArrowLeft:'chap',KeyA:'chap',ArrowRight:'ong',KeyD:'ong',KeyZ:'ila',ShiftLeft:'ila'};
 onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=TG[e.code];if(k&&on){if(k=='ila'&&avt);else if(k in kb)kb[k]=1;else kn[k]=1;e.preventDefault()}if(e.repeat||!on)return;const g=/^(?:Digit|Numpad)([0-5])$/.exec(e.code);if(g)return uzat(+g[1]);({KeyR:()=>uzat(-1),KeyN:()=>uzat(0),KeyP:()=>avt&&tanla('P'),KeyM:yoq,KeyQ:()=>sig('l'),KeyE:()=>sig('r'),KeyF:avar,KeyB:kamar,KeyC:()=>kamera({salon:'tashqi',tashqi:'tepa',tepa:'salon'}[kam])})[e.code]?.()};
-onkeyup=e=>{const k=TG[e.code];if(!k)return;if(k in kb){if(kb[k])kb[k]=2}else kn[k]=0};onblur=()=>{for(const k in kn)if(k!='ila')kn[k]=0;for(const k in kb)if(kb[k])kb[k]=2};
+onkeyup=e=>{const k=TG[e.code];if(!k)return;if(k in kb){if(kb[k])kb[k]=2}else kn[k]=0};onblur=()=>{qul.gaz=qul.tor=0;for(const k in kn)if(k!='ila')kn[k]=0;for(const k in kb)if(kb[k])kb[k]=2};
 /* ---- chizish ---- */
 function tutun(d){const sl=H.sir?Math.abs(H.vg-H.v):0;tutT+=d;if(on&&sl>1.6&&tutT>.045){tutT=0;const q=TUT[tutN++%TUT.length],[x,z]=nuq(tutN%2?IZ:-IZ,BAZA-.15);q.t=0;q.x=x;q.z=z;q.k=Math.min(1,sl/4);q.y=yer(x,z)}for(const q of TUT){if(q.t>1.1){q.o.visible=false;continue}q.t+=d;q.o.visible=true;q.o.position.set(q.x-Math.sin(H.h)*q.t*.5,q.y+.12+q.t*.55,q.z-Math.cos(H.h)*q.t*.5);q.o.scale.setScalar(.35+q.t*1.5);q.o.material.opacity=.55*Math.min(1,q.t*6+.3)*q.k*Math.max(0,1-q.t/1.1)}}
 let w,h;function olcham(){w=innerWidth;h=innerHeight;r.setSize(w,h,false);OC.right=w;OC.top=h;OC.updateProjectionMatrix()}
@@ -153,7 +157,7 @@ function kadr(d){
  yoz('kmh',Math.round(Math.abs(H.v)*3.6),v=>$('kmh').textContent=v);yoz('rul',Math.round(H.rul),v=>{$('rulg').setAttribute('transform',`rotate(${v})`);$('rul').setAttribute('aria-valuenow',v);$('togri').classList.toggle('kor',Math.abs(v)>25)});
  yoz('sel',H.sel,g=>document.querySelectorAll('#quti [data-s]').forEach(b=>{b.classList.toggle('bor',b.dataset.s==g);b.setAttribute('aria-pressed',b.dataset.s==g)}));
  yoz('g',H.g,g=>document.querySelectorAll('#quti [data-g]').forEach(b=>{b.classList.toggle('bor',b.dataset.g==g);b.setAttribute('aria-pressed',b.dataset.g==g)}));
- for(const k of['gaz','tor','ila'])yoz('p'+k,Math.round(kn[k]*100),v=>{$(k).style.setProperty('--d',v/100);$(k).setAttribute('aria-valuenow',v)});
+ for(const k of['gaz','tor'])yoz('q'+k,qul[k],v=>$(k).classList.toggle('qul',!!v));for(const k of['gaz','tor','ila'])yoz('p'+k,Math.round(kn[k]*100),v=>{$(k).style.setProperty('--d',v/100);$(k).setAttribute('aria-valuenow',v)});
  yoz('ayl',Math.round(AYL(H.w)/50)*50,v=>$('ayl').style.setProperty('--n',Math.min(1,v/6000)));yoz('soat',on?Math.max(0,Math.ceil(SOZ.vaqt-H.t)):-1,v=>{if(v>=0)$('soat').textContent=`${Math.floor(v/60)}:${String(v%60).padStart(2,'0')}`});yoz('mot',H.mot,v=>$('kalit').hidden=!!v);
  yoz('avar',!!H.avar,v=>$('avar').setAttribute('aria-pressed',v));yoz('sig',H.sig,k=>{$('s-l').setAttribute('aria-pressed',k=='l');$('s-r').setAttribute('aria-pressed',k=='r')});yoz('yon',yon?H.avar?'b':H.sig:'',k=>{$('s-l').classList.toggle('yon',k=='l'||k=='b');$('s-r').classList.toggle('yon',k=='r'||k=='b')});
  if(on){yoz('nom',H.Q.b,b=>{const q=H.Q.y.bosq[b];$('raq').textContent=q[0];$('nomi').textContent=q[1];SL.ekran(q[0],q[1])});{const t=TOXTASH[H.Q.nav],q=H.Q.y.tox[H.Q.nav];yoz('svt',t&&t.svet&&q.l==H.Q.l&&H.Q.s>q.s-22?svet(H.t,t.q):-1,v=>{$('svt').hidden=v<0;$('svt').dataset.r=v})}yoz('yol',yol(),v=>$('qadam').textContent=v)}
@@ -162,4 +166,4 @@ kadr.n=0;document.addEventListener('visibilitychange',()=>tovush?.[document.hidd
 const tik=()=>TEL&&innerWidth<innerHeight; // telefon tik turibdi: o'yin to'xtab turadi
 let pr=r.getPixelRatio(),sy=0,sn=0;const sekin=d=>{if(!on||d>=.1)return;sy+=d;if(++sn<50)return;const m=sy/sn;sy=sn=0;if(m>.03){if(otlar?.visible&&pr<=1.05)otlar.visible=false;else if(pr>.8){pr=Math.max(.8,pr*.82);r.setPixelRatio(pr);olcham()}}};
 let o=performance.now();r.setAnimationLoop(t=>{const d=cl((t-o)/1000,0,.1);o=t;sekin(d);if(on&&!tik())for(let q=d;q>1e-6&&on;q-=1/120)qadam(Math.min(q,1/120));kadr(d)});
-window.sinov={rejim,tanla,kamar,get H(){return H},kn,kb,qadam,yoq,boshla,uzat,sig,kamera,look,kor:(a,b)=>{look=[a,b]},r,kadr,toxta:()=>r.setAnimationLoop(null),on:()=>on,avar,svet,get dv(){return dv},T,s,cam,mash,otlar,sun,HI};
+window.sinov={qul,rejim,tanla,kamar,get H(){return H},kn,kb,qadam,yoq,boshla,uzat,sig,kamera,look,kor:(a,b)=>{look=[a,b]},r,kadr,toxta:()=>r.setAnimationLoop(null),on:()=>on,avar,svet,get dv(){return dv},T,s,cam,mash,otlar,sun,HI};

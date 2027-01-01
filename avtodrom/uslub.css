@@ -66,3 +66,5 @@ button:focus-visible,a:focus-visible,#rul:focus-visible{outline:4px solid var(--
 #soat{font-style:normal;font-variant-numeric:tabular-nums;color:#12306b;margin-left:8px;padding-left:9px;border-left:2px solid #d5dcea}#ki .kich{font-size:13px;color:#4c5a74}#ki .ikkin{background:#e6ebf5;color:#12306b;margin-top:8px}
 
 @media (max-height:560px){#ki{padding-bottom:0}#ki #bosh{position:sticky;bottom:0;margin-bottom:14px;box-shadow:0 0 0 8px #fff}#ki #bosh.ikkin{position:static;box-shadow:none}}
+/* qulflangan pedal */
+.pd.qul{box-shadow:inset 0 0 0 4px var(--oltin)}.pd.qul span{background:var(--oltin);color:#1b1503;text-shadow:none;bottom:0;padding:5px 0 6px}
