@@ -2,8 +2,8 @@ import{asfalt,tur,ulush}from'./chiziq.js';import{MASHQ,SARIQ,OQ,CHEGARA}from'./m
 const $=i=>document.getElementById(i),v=$('v'),us=$('us'),uc=us.getContext('2d'),kc=document.createElement('canvas'),kx=kc.getContext('2d',{willReadFrequently:true});
 const eski=(()=>{try{return JSON.parse(localStorage.imt||'{}')}catch(e){return{}}})();
 let toifa=eski.toifa||'B',rol=eski.rol||'gil',bosq='',ro=[],ix=-1,jar=[],oqim,kuz,joy,qul,nuq={},xt,tut=null,oxk=0,tx=null;
-let zona=eski.zona||[{x:.36,y:.6,w:.14,h:.1}],metr=eski.metr||.7;
-const saq=()=>{try{localStorage.imt=JSON.stringify({toifa,rol,zona,metr})}catch(e){}};
+let zona=eski.zona||[{x:.36,y:.6,w:.14,h:.1}],metr=eski.metr||.7,kid=eski.kid||'';
+const saq=()=>{try{localStorage.imt=JSON.stringify({toifa,rol,zona,metr,kid})}catch(e){}};
 // ovoz
 let au,buf={},nav=Promise.resolve(),man;
 const OV=['start','piyoda','estakada','burilish','chorraha','ilon','garaj','temir','tezlanish','avariya','yon','finish','sariq','oq','bajarildi','togri','uzoq','otdi','topshirdi','yiqildi','sinov'];
@@ -18,13 +18,18 @@ $('tf').onclick=e=>{if(e.target.dataset.t){toifa=e.target.dataset.t;saq();korsat
 $('ov').onclick=async()=>{await ovyuk();if(buf.sinov)ayt('sinov',true);else alert('Ovoz hali qo‘shilmagan.')};
 // shu telefondagi «olchov» yozuvidan belgilangan joylar
 (async()=>{try{if(indexedDB.databases&&!(await indexedDB.databases()).some(d=>d.name=='olchov'))return;const d=await new Promise((h,x)=>{const r=indexedDB.open('olchov');r.onupgradeneeded=()=>r.transaction.abort();r.onsuccess=()=>h(r.result);r.onerror=()=>x()});const q=d.transaction('bel').objectStore('bel').getAll();q.onsuccess=()=>{for(const b of q.result)if(MASHQ.some(m=>m.joy==b.n))nuq[b.n]=b;korsat()}}catch(e){}})();
-async function kamera(){oqim=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}});v.srcObject=oqim;await v.play().catch(()=>{})}
+async function kamera(){const ol=m=>navigator.mediaDevices.getUserMedia({audio:false,video:{...m,width:{ideal:1280},height:{ideal:720},frameRate:{ideal:30}}}),or={facingMode:{ideal:'environment'}};oqim=kid?await ol({deviceId:{exact:kid}}).catch(()=>ol(or)):await ol(or);v.srcObject=oqim;await v.play().catch(()=>{})}
+let kamlar=[];
+async function kamroyxat(){kamlar=oqim?(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind=='videoinput'):[];$('alk').hidden=bosq!='soz'||kamlar.length<2}
+$('alk').onclick=async()=>{const h=oqim.getVideoTracks()[0].getSettings().deviceId,i=kamlar.findIndex(d=>d.deviceId==h);$('alk').disabled=true;oqim.getTracks().forEach(t=>t.stop());
+ for(let n=1;n<=kamlar.length;n++){const d=kamlar[(i+n)%kamlar.length];kid=d.deviceId;try{await kamera();hol=null;saq();xab(d.label||'Kamera almashdi');break}catch(e){}}$('alk').disabled=false};
+if(navigator.mediaDevices)navigator.mediaDevices.addEventListener('devicechange',()=>{if(bosq=='soz')kamroyxat()});
 $('kam').onclick=async()=>{ovyuk();try{await kamera()}catch(e){return alert('Kameraga ruxsat berilmadi. Brauzer sozlamalaridan ruxsat bering.')}sozla()};
 $('fay').onchange=async e=>{const f=e.target.files[0];if(!f)return;ovyuk();v.srcObject=null;v.src=URL.createObjectURL(f);v.loop=false;try{await v.play();v.pause();v.currentTime=0}catch(x){return alert('Bu video ochilmadi.')}sozla()};
 function sozla(){bosq='soz';$('bosh').hidden=true;$('ish').hidden=false;$('bal').hidden=true;$('mn').textContent=rol=='gil'?'Ramkani joylang':'1 metr chizig‘ini joylang';
  $('mq').textContent=rol=='gil'?'Ramkani g‘ildirak yerga tegadigan joyga suring. Burchagidan kattalashtiring.':'Mashina oldidan 1 metr nariga belgi qo‘ying va ko‘k chiziqni o‘sha belgiga suring.';
- $('key').textContent='Imtihonni boshlash';$('bek').textContent=rol=='gil'?(zona.length<2?'Ikkinchi g‘ildirak':'Bitta g‘ildirak'):'Boshiga qaytarish';$('tug').textContent='Orqaga';qulf();requestAnimationFrame(aylan)}
-function boshla(){bosq='imt';ro=MASHQ.filter(m=>!m.t||m.t==toifa);ix=-1;jar=[];hol=null;$('bal').hidden=false;$('bek').textContent='Jarimani bekor qilish';$('tug').textContent='Tugatish';if(v.src)v.play();
+ $('key').textContent='Imtihonni boshlash';$('bek').textContent=rol=='gil'?(zona.length<2?'Ikkinchi g‘ildirak':'Bitta g‘ildirak'):'Boshiga qaytarish';$('tug').textContent='Orqaga';kamroyxat();qulf();requestAnimationFrame(aylan)}
+function boshla(){bosq='imt';$('alk').hidden=true;ro=MASHQ.filter(m=>!m.t||m.t==toifa);ix=-1;jar=[];hol=null;$('bal').hidden=false;$('bek').textContent='Jarimani bekor qilish';$('tug').textContent='Tugatish';if(v.src)v.play();
  if(Object.keys(nuq).length&&navigator.geolocation)kuz=navigator.geolocation.watchPosition(p=>{joy=p.coords;gps()},()=>{},{enableHighAccuracy:true,maximumAge:0});keyingi()}
 const masofa=(a,b)=>Math.hypot((a.latitude-b.lat)*111320,(a.longitude-b.lon)*111320*Math.cos(b.lat*Math.PI/180));
 function gps(){if(bosq!='imt'||joy.accuracy>15)return;for(const k of[1,2]){const m=ro[ix+k],n=m&&nuq[m.joy];if(n){if(masofa(joy,n)<8){ix+=k-1;keyingi()}return}}}
